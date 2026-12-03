@@ -12,7 +12,7 @@ namespace {
 void usage(const char* argv0) {
     std::cerr
         << "usage: " << argv0
-        << " [--workers N] [--mode sequential|static|dynamic]\n"
+        << " [--workers N] [--mode sequential|static|dynamic|portfolio]\n"
         << "          [--min-runtime SEC] [--heuristic activity|flip]\n"
         << "          [--share-clauses] <cnf>\n";
 }
@@ -34,6 +34,7 @@ bool parseArgs(int argc, char** argv, SchedulerConfig& config, std::string& cnf_
             if (mode == "sequential") config.mode = Mode::Sequential;
             else if (mode == "static") config.mode = Mode::Static;
             else if (mode == "dynamic") config.mode = Mode::Dynamic;
+            else if (mode == "portfolio") config.mode = Mode::Portfolio;
             else throw std::runtime_error("unknown mode: " + mode);
         } else if (arg == "--min-runtime") {
             config.min_runtime_sec = std::stod(need("--min-runtime"));

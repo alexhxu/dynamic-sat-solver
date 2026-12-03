@@ -60,3 +60,11 @@ add_test(NAME dynamic_division
     COMMAND test_dynamic
         ${CMAKE_SOURCE_DIR}/benches/smoke-sat.cnf
         ${CMAKE_SOURCE_DIR}/benches/smoke-unsat.cnf)
+
+add_executable(test_portfolio tests/test_portfolio.cpp)
+target_link_libraries(test_portfolio PRIVATE dss_core)
+target_compile_options(test_portfolio PRIVATE -Wall -Wextra -Wpedantic)
+add_test(NAME portfolio
+    COMMAND test_portfolio
+        ${CMAKE_SOURCE_DIR}/benches/smoke-sat.cnf
+        ${CMAKE_SOURCE_DIR}/benches/smoke-unsat.cnf)

@@ -8,7 +8,7 @@ Shared-memory parallel SAT solver for 15-418. MiniSat is the sequential engine. 
 third_party/minisat/   MiniSat 2.2 (niklasso/minisat @ 37dc6c67)
 src/Cube.*             guiding path (assumption literals)
 src/Worker.*           one MiniSat instance, load CNF, solve under a cube
-src/Master.*           scheduler (sequential path only)
+src/Master.*           sequential, static, dynamic, and portfolio scheduling
 src/Metrics.*          wall time, idle time, cubes, steals
 src/main.cpp           CLI
 benches/               tiny SAT and UNSAT CNFs
@@ -42,20 +42,26 @@ Exit codes follow the SAT competition convention: 10 satisfiable, 20 unsatisfiab
 
 ```
 --workers N
---mode sequential|static|dynamic
+--mode sequential|static|dynamic|portfolio
 --min-runtime SEC
 --heuristic activity|flip
 --share-clauses
 ```
 
-`sequential` with `--workers 1` solves the formula on one MiniSat instance. `static` splits the root cube on variables 0, 1, … until each worker has one subspace, solves those in parallel, cancels the rest when one cube is satisfiable, and returns unsatisfiable only after every cube is refuted. `dynamic` keeps those workers alive. An idle worker interrupts the one that has been running the longest, once that run is at least `--min-runtime` seconds, and the two split the victim's cube. `--heuristic activity` picks the highest-activity free variable. `--heuristic flip` picks the free variable whose assigned polarity has changed the most. `sequential` with `--workers` other than 1, and `--share-clauses`, parse and then fail with a clear error. A run with more workers than the formula has splits to give out fails the same way.
+`sequential` with `--workers 1` solves the formula on one MiniSat instance. `static` splits the root cube on variables 0, 1, … until each worker has one subspace, solves those in parallel, cancels the rest when one cube is satisfiable, and returns unsatisfiable only after every cube is refuted. `dynamic` keeps those workers alive. An idle worker interrupts the one that has been running the longest, once that run is at least `--min-runtime` seconds, and the two split the victim's cube. `--heuristic activity` picks the highest-activity free variable. `--heuristic flip` picks the free variable whose assigned polarity has changed the most. `portfolio` gives every worker the full formula and a different `random_seed`, with random polarity on so the seed changes decisions. No cubes are cut. The first satisfiable worker cancels the rest. Unsatisfiable requires every worker to return unsatisfiable. `sequential` with `--workers` other than 1, and `--share-clauses`, parse and then fail with a clear error. A static or dynamic run with more workers than the formula has splits to give out fails the same way.
 
 ```bash
 ./build/dssolver --mode static --workers 4 benches/smoke-sat.cnf
 ./build/dssolver --mode dynamic --workers 4 --heuristic flip --min-runtime 1 benches/smoke-sat.cnf
+./build/dssolver --mode portfolio --workers 4 benches/smoke-sat.cnf
 ```
 
 ## Next
 
-1. Learned-clause sharing and a portfolio baseline, compared with activity-based and flip-count dynamic division.
-2. Run that comparison on the benchmark instances. The CNFs are not in the repo.
+1. Learned-clause sharing. The sweep script covers the modes that already run:
+
+```bash
+scripts/sweep.sh /tmp/sat-cnf results/sweep.csv
+```
+
+Sequential, static, dynamic activity, dynamic flip, and portfolio, at 1, 2, 4, and 8 workers, three trials. Dynamic modes use `--min-runtime` 0, 1, and 5. Sequential stays at one worker.

@@ -10,9 +10,18 @@
 
 Worker::Worker(int id) : id_(id), solver_(std::make_unique<DivisionSolver>()) {}
 
+void Worker::setRandomSeed(double seed) {
+    diversify_ = true;
+    random_seed_ = seed;
+}
+
 void Worker::load(const std::string& cnf_path) {
     solver_ = std::make_unique<DivisionSolver>();
     solver_->verbosity = 0;
+    if (diversify_) {
+        solver_->random_seed = random_seed_;
+        solver_->rnd_pol = true;
+    }
     gzFile in = gzopen(cnf_path.c_str(), "rb");
     if (in == nullptr) {
         throw std::runtime_error("cannot open CNF: " + cnf_path);

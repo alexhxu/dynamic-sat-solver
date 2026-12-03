@@ -17,6 +17,7 @@ class Worker {
 public:
     explicit Worker(int id);
 
+    void setRandomSeed(double seed);
     void load(const std::string& cnf_path);
 
     // Solves the formula under the cube's assumptions. Returns l_True, l_False,
@@ -46,4 +47,6 @@ private:
     int id_;
     std::unique_ptr<DivisionSolver> solver_;
     Cube current_cube_;
+    bool diversify_ = false;
+    double random_seed_ = 0.0;
 };

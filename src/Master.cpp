@@ -132,6 +132,9 @@ Minisat::lbool Master::solve(const std::string& cnf_path, Metrics& metrics) {
     if (config_.mode == Mode::Dynamic) {
         return solveDynamic(cnf_path, metrics);
     }
+    if (config_.mode == Mode::Portfolio) {
+        return solvePortfolio(cnf_path, metrics);
+    }
     return solveStatic(cnf_path, metrics);
 }
 
@@ -434,4 +437,77 @@ Minisat::lbool Master::solveDynamic(const std::string& cnf_path, Metrics& metric
     metrics.steals = steals;
     metrics.interrupt_latency_seconds = latency_n == 0 ? 0.0 : latency_sum / latency_n;
     return sat ? Minisat::l_True : Minisat::l_False;
+}
+
+Minisat::lbool Master::solvePortfolio(const std::string& cnf_path, Metrics& metrics) {
+    using clock = std::chrono::steady_clock;
+    const int n = config_.workers;
+    // MiniSat's stock seed, shifted per worker. Distinct positive values.
+    constexpr double k_base_seed = 91648253.0;
+    constexpr double k_seed_stride = 1000003.0;
+
+    std::vector<std::unique_ptr<Worker>> workers;
+    workers.reserve(n);
+    for (int i = 0; i < n; ++i) {
+        workers.push_back(std::make_unique<Worker>(i));
+        workers.back()->setRandomSeed(k_base_seed + static_cast<double>(i) * k_seed_stride);
+        workers.back()->load(cnf_path);
+    }
+
+    struct Sync {
+        std::mutex mutex;
+        std::condition_variable cv;
+        int finished = 0;
+        bool sat = false;
+        bool undef = false;
+    } sync;
+
+    metrics.worker_seconds.assign(n, 0.0);
+    metrics.worker_idle_seconds.assign(n, 0.0);
+    const auto start = clock::now();
+
+    std::vector<std::thread> threads;
+    threads.reserve(n);
+    for (int i = 0; i < n; ++i) {
+        threads.emplace_back([&, i] {
+            Worker& worker = *workers[i];
+            const auto t0 = clock::now();
+            const Minisat::lbool result = worker.solve(Cube{});
+            const double busy = std::chrono::duration<double>(clock::now() - t0).count();
+            bool won = false;
+            {
+                std::lock_guard<std::mutex> lock(sync.mutex);
+                metrics.worker_seconds[i] = busy;
+                if (result == Minisat::l_True) {
+                    sync.sat = true;
+                    won = true;
+                } else if (result != Minisat::l_False) {
+                    sync.undef = true;
+                }
+                ++sync.finished;
+                sync.cv.notify_one();
+            }
+            if (won) {
+                for (const std::unique_ptr<Worker>& other : workers) {
+                    if (other.get() != &worker) other->requestInterrupt();
+                }
+            }
+        });
+    }
+
+    {
+        std::unique_lock<std::mutex> lock(sync.mutex);
+        sync.cv.wait(lock, [&] { return sync.sat || sync.finished == n; });
+    }
+    for (const std::unique_ptr<Worker>& worker : workers) worker->requestInterrupt();
+    for (std::thread& thread : threads) thread.join();
+
+    metrics.wall_seconds = std::chrono::duration<double>(clock::now() - start).count();
+    metrics.cubes_generated = 0;
+    metrics.steals = 0;
+    metrics.idle_seconds = 0.0;
+
+    if (sync.sat) return Minisat::l_True;
+    if (sync.undef) return Minisat::l_Undef;
+    return Minisat::l_False;
 }

@@ -6,6 +6,7 @@ enum class Mode {
     Sequential,
     Static,
     Dynamic,
+    Portfolio,
 };
 
 enum class DivisionHeuristic {

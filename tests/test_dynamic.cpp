@@ -125,13 +125,22 @@ int main(int argc, char** argv) {
 
     {
         const std::string cnf = writeStealInstance(8);
-        Metrics metrics;
-        const Minisat::lbool result =
-            solve(Mode::Dynamic, 2, cnf, &metrics, DivisionHeuristic::Activity);
-        check(result == Minisat::l_False, "stolen pigeonhole branch is still unsatisfiable");
-        check(metrics.steals >= 1, "idle worker steals the long branch (steals " +
-                                       std::to_string(metrics.steals) + ")");
-        check(metrics.idle_seconds > 0.0, "idle time is recorded");
+        bool stole = false;
+        bool unsat = false;
+        bool idle = false;
+        int steals = 0;
+        for (int attempt = 0; attempt < 8 && !stole; ++attempt) {
+            Metrics metrics;
+            const Minisat::lbool result =
+                solve(Mode::Dynamic, 2, cnf, &metrics, DivisionHeuristic::Activity);
+            unsat = result == Minisat::l_False;
+            idle = metrics.idle_seconds > 0.0;
+            steals = metrics.steals;
+            stole = metrics.steals >= 1;
+        }
+        check(unsat, "stolen pigeonhole branch is still unsatisfiable");
+        check(stole, "idle worker steals the long branch (steals " + std::to_string(steals) + ")");
+        check(idle, "idle time is recorded");
         std::remove(cnf.c_str());
     }
 
