@@ -1,5 +1,6 @@
 #include "Metrics.h"
 
+#include <cstddef>
 #include <iostream>
 
 void Metrics::print() const {
@@ -8,4 +9,9 @@ void Metrics::print() const {
               << "c cubes_generated " << cubes_generated << "\n"
               << "c steals " << steals << "\n"
               << "c interrupt_latency_seconds " << interrupt_latency_seconds << "\n";
+    
+    for (std::size_t worker_id = 0; worker_id < worker_seconds.size(); ++worker_id) {
+        std::cout << "c worker_seconds " << worker_id << ' '
+        << worker_seconds[worker_id] << '\n';
+    }
 }

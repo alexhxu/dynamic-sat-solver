@@ -66,6 +66,7 @@ Minisat::lbool Master::solveSequential(const std::string& cnf_path, Metrics& met
     const auto stop = std::chrono::steady_clock::now();
 
     metrics.wall_seconds = std::chrono::duration<double>(stop - start).count();
+    metrics.worker_seconds = {metrics.wall_seconds};
     metrics.cubes_generated = 1;
     return result;
 }
@@ -84,10 +85,20 @@ Minisat::lbool Master::solveStatic(const std::string& cnf_path, Metrics& metrics
     std::vector<std::thread> threads;
     threads.reserve(n);
 
+    // allocate 1 slot per worker
+    metrics.worker_seconds.assign(n, 0.0);
+
     const auto start = std::chrono::steady_clock::now();
     for (int i = 0; i < n; ++i) {
         threads.emplace_back([&, i] {
+            const auto worker_start = std::chrono::steady_clock::now();
             const Minisat::lbool result = workers[i]->solve(cubes[i]);
+            const auto worker_stop = std::chrono::steady_clock::now();
+
+            // record the time
+            metrics.worker_seconds[i] = 
+                std::chrono::duration<double>(worker_stop - worker_start).count();
+                
             results[i] = result;
             if (result == Minisat::l_True) {
                 for (int j = 0; j < n; ++j) {
