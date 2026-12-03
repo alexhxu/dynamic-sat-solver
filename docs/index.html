@@ -124,13 +124,13 @@
       <tr class="done">
         <td class="when">Nov 27&ndash;29</td>
         <td class="who">Alex</td>
-        <td>Persistent worker threads. A worker reports SAT, UNSAT, or interrupted, then waits for another cube. <code>Metrics</code> accumulates per-worker busy time and idle time.</td>
+        <td>Persistent worker threads. Static mode keeps a pool of workers that take cubes from a queue. Dynamic mode does the same: a worker reports SAT, UNSAT, or interrupted, then waits for another cube. <code>Metrics</code> accumulates per-worker busy time and idle time.</td>
         <td>Done</td>
       </tr>
       <tr class="done">
         <td class="when">Nov 27&ndash;29</td>
         <td class="who">Alma</td>
-        <td><code>DivisionSolver</code> exposes MiniSat's activity array. <code>pickDivisionVar(Activity)</code> returns the highest-activity variable that is not in the cube and not assigned at decision level 0, or the lowest such index when every activity is zero. Flip-count still returns <code>var_Undef</code>.</td>
+        <td><code>DivisionSolver</code> exposes MiniSat's activity array. <code>pickDivisionVar(Activity)</code> returns the highest-activity variable that is not in the cube and not assigned at decision level 0, or the lowest such index when every activity is zero.</td>
         <td>Done</td>
       </tr>
       <tr class="done">
