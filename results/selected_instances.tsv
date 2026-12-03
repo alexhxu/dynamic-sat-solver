@@ -1,0 +1,5 @@
+instance	status	prior_minisat_cpu_median_sec
+sat09_091_q_query_3_l42_lambda.cnf.gz	SAT	4.58121
+sat09_047_vmpc_24.cnf.gz	SAT	5.30145
+sat09_056_minandmaxor032.cnf.gz	UNSAT	3.15255
+sat09_058_icbrt1_32.cnf.gz	UNSAT	4.60324
