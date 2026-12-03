@@ -9,3 +9,4 @@ results/*
 !results/static_summary.tsv
 !results/static_worker_times.tsv
 /minisat
+sat-cnf/
