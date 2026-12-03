@@ -1,6 +1,6 @@
 #pragma once
 
-// Runtime knobs for the parallel scheduler. Only sequential mode is implemented.
+// Runtime knobs for the parallel scheduler.
 
 enum class Mode {
     Sequential,

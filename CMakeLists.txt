@@ -52,3 +52,11 @@ add_test(NAME static_partition
     COMMAND test_static
         ${CMAKE_SOURCE_DIR}/benches/smoke-sat.cnf
         ${CMAKE_SOURCE_DIR}/benches/smoke-unsat.cnf)
+
+add_executable(test_dynamic tests/test_dynamic.cpp)
+target_link_libraries(test_dynamic PRIVATE dss_core)
+target_compile_options(test_dynamic PRIVATE -Wall -Wextra -Wpedantic)
+add_test(NAME dynamic_division
+    COMMAND test_dynamic
+        ${CMAKE_SOURCE_DIR}/benches/smoke-sat.cnf
+        ${CMAKE_SOURCE_DIR}/benches/smoke-unsat.cnf)

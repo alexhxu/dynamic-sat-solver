@@ -123,14 +123,14 @@ Minisat::lbool Master::solve(const std::string& cnf_path, Metrics& metrics) {
     if (config_.share_clauses) {
         throw std::runtime_error("clause sharing is not implemented");
     }
-    if (config_.mode == Mode::Dynamic) {
-        throw std::runtime_error("dynamic division is not implemented");
-    }
     if (config_.mode == Mode::Sequential && config_.workers != 1) {
         throw std::runtime_error("sequential mode uses one worker");
     }
     if (config_.mode == Mode::Sequential) {
         return solveSequential(cnf_path, metrics);
+    }
+    if (config_.mode == Mode::Dynamic) {
+        return solveDynamic(cnf_path, metrics);
     }
     return solveStatic(cnf_path, metrics);
 }
@@ -204,4 +204,234 @@ Minisat::lbool Master::solveStatic(const std::string& cnf_path, Metrics& metrics
     if (pool.any_undef) return Minisat::l_Undef;
     return Minisat::l_False;
 
+}
+
+Minisat::lbool Master::solveDynamic(const std::string& cnf_path, Metrics& metrics) {
+    using clock = std::chrono::steady_clock;
+    const int n = config_.workers;
+
+    std::vector<std::unique_ptr<Worker>> workers;
+    workers.reserve(n);
+    for (int i = 0; i < n; ++i) {
+        workers.push_back(std::make_unique<Worker>(i));
+        workers.back()->load(cnf_path);
+    }
+    const std::vector<Cube> initial = partition(n, workers.front()->solver().nVars());
+
+    struct Shared {
+        std::mutex mu;
+        std::condition_variable cv;
+        std::vector<char> has_job;
+        std::vector<Cube> job;
+        std::vector<char> running;
+        std::vector<char> idle;
+        std::vector<char> reserved;
+        std::vector<char> splittable;
+        std::vector<char> steal_sent;
+        std::vector<int> steal_for;
+        std::vector<clock::time_point> run_since;
+        std::vector<clock::time_point> idle_since;
+        std::vector<clock::time_point> interrupt_sent;
+        std::vector<double> busy;
+        std::vector<double> idle_acc;
+        bool stop = false;
+        struct Event {
+            int id;
+            Minisat::lbool result;
+            clock::time_point returned;
+        };
+        std::vector<Event> events;
+    } shared;
+
+    const auto start_time = clock::now();
+    shared.has_job.assign(n, 1);
+    shared.job = initial;
+    shared.running.assign(n, 0);
+    shared.idle.assign(n, 0);
+    shared.reserved.assign(n, 0);
+    shared.splittable.assign(n, 1);
+    shared.steal_sent.assign(n, 0);
+    shared.steal_for.assign(n, -1);
+    shared.run_since.assign(n, start_time);
+    shared.idle_since.assign(n, start_time);
+    shared.interrupt_sent.assign(n, start_time);
+    shared.busy.assign(n, 0.0);
+    shared.idle_acc.assign(n, 0.0);
+
+    std::vector<std::thread> threads;
+    threads.reserve(n);
+    for (int i = 0; i < n; ++i) {
+        threads.emplace_back([&, i] {
+            while (true) {
+                Cube cube;
+                {
+                    std::unique_lock<std::mutex> lock(shared.mu);
+                    shared.cv.wait(lock, [&] { return shared.stop || shared.has_job[i]; });
+                    if (shared.stop && !shared.has_job[i]) {
+                        if (shared.idle[i]) {
+                            shared.idle_acc[i] += std::chrono::duration<double>(
+                                                      clock::now() - shared.idle_since[i])
+                                                      .count();
+                            shared.idle[i] = 0;
+                        }
+                        return;
+                    }
+                    cube = shared.job[i];
+                    shared.has_job[i] = 0;
+                    if (shared.idle[i]) {
+                        shared.idle_acc[i] += std::chrono::duration<double>(
+                                                  clock::now() - shared.idle_since[i])
+                                                  .count();
+                        shared.idle[i] = 0;
+                    }
+                    workers[i]->clearInterrupt();
+                    shared.running[i] = 1;
+                    shared.run_since[i] = clock::now();
+                }
+
+                const auto began = clock::now();
+                const Minisat::lbool result = workers[i]->solve(cube);
+                const auto ended = clock::now();
+                {
+                    std::unique_lock<std::mutex> lock(shared.mu);
+                    shared.busy[i] += std::chrono::duration<double>(ended - began).count();
+                    shared.running[i] = 0;
+                    if (shared.stop) return;
+                    shared.events.push_back({i, result, ended});
+                    shared.cv.notify_all();
+                }
+            }
+        });
+    }
+
+    int outstanding = n;
+    int steals = 0;
+    int cubes = n;
+    double latency_sum = 0.0;
+    int latency_n = 0;
+    bool sat = false;
+
+    auto assign_job = [&](int id, Cube cube, bool can_split) {
+        if (shared.idle[id]) {
+            shared.idle_acc[id] +=
+                std::chrono::duration<double>(clock::now() - shared.idle_since[id]).count();
+            shared.idle[id] = 0;
+        }
+        shared.job[id] = std::move(cube);
+        shared.has_job[id] = 1;
+        shared.reserved[id] = 0;
+        shared.splittable[id] = can_split ? 1 : 0;
+        shared.steal_sent[id] = 0;
+        shared.cv.notify_all();
+    };
+
+    {
+        std::unique_lock<std::mutex> lock(shared.mu);
+        while (outstanding > 0 && !sat) {
+            if (shared.events.empty()) {
+                bool launched = false;
+                double soonest = -1.0;
+                const auto now = clock::now();
+                for (int idle_id = 0; idle_id < n; ++idle_id) {
+                    if (!shared.idle[idle_id] || shared.reserved[idle_id]) continue;
+                    int victim = -1;
+                    double longest = -1.0;
+                    for (int j = 0; j < n; ++j) {
+                        if (!shared.running[j] || shared.steal_sent[j] || !shared.splittable[j]) continue;
+                        const double ran =
+                            std::chrono::duration<double>(now - shared.run_since[j]).count();
+                        if (ran < config_.min_runtime_sec) {
+                            const double remain = config_.min_runtime_sec - ran;
+                            if (soonest < 0.0 || remain < soonest) soonest = remain;
+                            continue;
+                        }
+                        if (ran > longest) {
+                            longest = ran;
+                            victim = j;
+                        }
+                    }
+                    if (victim < 0) continue;
+                    shared.steal_sent[victim] = 1;
+                    shared.steal_for[victim] = idle_id;
+                    shared.reserved[idle_id] = 1;
+                    shared.interrupt_sent[victim] = clock::now();
+                    workers[victim]->requestInterrupt();
+                    launched = true;
+                }
+                if (!launched) {
+                    if (soonest > 0.0) {
+                        shared.cv.wait_for(lock, std::chrono::duration<double>(soonest));
+                    } else {
+                        shared.cv.wait(lock, [&] { return !shared.events.empty() || shared.stop; });
+                    }
+                }
+                continue;
+            }
+
+            while (!shared.events.empty() && !sat) {
+                const Shared::Event ev = shared.events.back();
+                shared.events.pop_back();
+                if (ev.result == Minisat::l_True) {
+                    sat = true;
+                    break;
+                }
+                if (ev.result == Minisat::l_False) {
+                    if (shared.steal_for[ev.id] >= 0) {
+                        shared.reserved[shared.steal_for[ev.id]] = 0;
+                    }
+                    shared.steal_sent[ev.id] = 0;
+                    shared.steal_for[ev.id] = -1;
+                    shared.idle[ev.id] = 1;
+                    shared.reserved[ev.id] = 0;
+                    shared.idle_since[ev.id] = ev.returned;
+                    outstanding--;
+                    continue;
+                }
+
+                if (!shared.steal_sent[ev.id]) {
+                    assign_job(ev.id, workers[ev.id]->currentCube(), true);
+                    continue;
+                }
+
+                latency_sum += std::chrono::duration<double>(ev.returned - shared.interrupt_sent[ev.id])
+                                   .count();
+                latency_n++;
+                const int idle_id = shared.steal_for[ev.id];
+                shared.steal_sent[ev.id] = 0;
+                shared.steal_for[ev.id] = -1;
+                const Minisat::Var var = workers[ev.id]->pickDivisionVar(config_.heuristic);
+                const Cube base = workers[ev.id]->currentCube();
+                if (var == Minisat::var_Undef || idle_id < 0 || !shared.idle[idle_id]) {
+                    shared.reserved[idle_id < 0 ? ev.id : idle_id] = 0;
+                    assign_job(ev.id, base, false);
+                    continue;
+                }
+                auto children = base.divide(var);
+                assign_job(ev.id, std::move(children.first), true);
+                assign_job(idle_id, std::move(children.second), true);
+                steals++;
+                cubes++;
+                outstanding++;
+            }
+        }
+
+        shared.stop = true;
+        for (int i = 0; i < n; ++i) {
+            shared.has_job[i] = 0;
+            workers[i]->requestInterrupt();
+        }
+        shared.cv.notify_all();
+    }
+
+    for (std::thread& thread : threads) thread.join();
+
+    metrics.wall_seconds = std::chrono::duration<double>(clock::now() - start_time).count();
+    metrics.worker_seconds = shared.busy;
+    metrics.worker_idle_seconds = shared.idle_acc;
+    metrics.idle_seconds = 0.0;
+    for (double t : shared.idle_acc) metrics.idle_seconds += t;
+    metrics.cubes_generated = cubes;
+    metrics.steals = steals;
+    metrics.interrupt_latency_seconds = latency_n == 0 ? 0.0 : latency_sum / latency_n;
+    return sat ? Minisat::l_True : Minisat::l_False;
 }

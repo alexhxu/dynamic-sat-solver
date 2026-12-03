@@ -41,12 +41,11 @@
       session is Friday, December 11, 5:30&ndash;8:30pm.
     </p>
     <p>
-      As of December 3, static partitioning is in and checked against sequential
-      MiniSat. Alma recorded per-worker solve time, ran static mode at 1, 2, 4,
-      and 8 workers on two satisfiable and two unsatisfiable instances, and
-      implemented <code>pickDivisionVar</code> for the activity heuristic.
-      Persistent workers and dynamic division, scheduled for November 27 through
-      December 2, are still open.
+      As of December 3, static and dynamic partitioning both run. Dynamic mode
+      keeps workers alive and splits the longest-running cube after
+      <code>--min-runtime</code>, using either the activity heuristic or the
+      flip-count heuristic. The benchmark CNFs are not in the repo, so the
+      activity-versus-flip comparison on those instances has not been run.
     </p>
     <table>
       <tr><th>When</th><th>Who</th><th>Task</th><th>State</th></tr>
@@ -122,11 +121,11 @@
         <td>Run static mode at 1, 2, 4, and 8 workers, three times, on two SAT instances (<code>UTI-15-5p1</code>, <code>q_query_3_L60</code>) and two UNSAT instances (<code>countbitsrotate016</code>, <code>schup-l2s-abp4-1-k31</code>). Sequential time, static time, and the slowest worker's share are in <code>results/static_summary.tsv</code>.</td>
         <td>Done</td>
       </tr>
-      <tr>
+      <tr class="done">
         <td class="when">Nov 27&ndash;29</td>
         <td class="who">Alex</td>
-        <td>Persistent worker threads. The master sleeps on a condition variable. A worker reports SAT, UNSAT, or interrupted, then waits for another cube. <code>Metrics</code> accumulates per-worker busy time and idle time.</td>
-        <td>Planned</td>
+        <td>Persistent worker threads. A worker reports SAT, UNSAT, or interrupted, then waits for another cube. <code>Metrics</code> accumulates per-worker busy time and idle time.</td>
+        <td>Done</td>
       </tr>
       <tr class="done">
         <td class="when">Nov 27&ndash;29</td>
@@ -134,11 +133,11 @@
         <td><code>DivisionSolver</code> exposes MiniSat's activity array. <code>pickDivisionVar(Activity)</code> returns the highest-activity variable that is not in the cube and not assigned at decision level 0, or the lowest such index when every activity is zero. Flip-count still returns <code>var_Undef</code>.</td>
         <td>Done</td>
       </tr>
-      <tr>
+      <tr class="done">
         <td class="when">Nov 30&ndash;Dec 2</td>
         <td class="who">Alex</td>
-        <td>Dynamic division. An idle worker steals from the active worker with the longest run time, and only if that run time is at least <code>--min-runtime</code>. Interrupt the victim, split with <code>pickDivisionVar(Activity)</code>, and hand one child to each side. SAT cancels every worker. UNSAT waits until no cube is outstanding.</td>
-        <td>Planned</td>
+        <td>Dynamic division. An idle worker steals from the active worker with the longest run time, and only if that run time is at least <code>--min-runtime</code>. Interrupt the victim, split with <code>pickDivisionVar</code>, and hand one child to each side. SAT cancels every worker. UNSAT waits until no cube is outstanding. Steals and mean interrupt latency are recorded.</td>
+        <td>Done</td>
       </tr>
       <tr>
         <td class="when">Nov 30&ndash;Dec 2</td>
@@ -146,10 +145,16 @@
         <td>Steal count, cubes generated, and interrupt latency (time from <code>requestInterrupt()</code> to <code>solve()</code> returning <code>l_Undef</code>), mean and max. Run dynamic against static at 4 workers on four instances, with <code>--min-runtime</code> 0 and 1 second, and record idle time for each.</td>
         <td>Planned</td>
       </tr>
+      <tr class="done">
+        <td class="when">Dec 3&ndash;6</td>
+        <td class="who">Alex</td>
+        <td>Flip-count heuristic. An assignment that changes a variable's polarity increments <code>Solver::flips</code>. <code>--heuristic flip</code> selects the free variable with the highest count. Checked on an interrupted search.</td>
+        <td>Done</td>
+      </tr>
       <tr>
         <td class="when">Dec 3&ndash;6</td>
         <td class="who">Alex</td>
-        <td>Flip-count heuristic. Count decision flips in the worker, and make <code>--heuristic flip</code> select the unassigned variable with the highest count. Compare activity and flip-count at 4 and 8 workers on two SAT and two UNSAT instances: wall time, steals, and idle time.</td>
+        <td>Compare activity and flip-count at 4 and 8 workers on two SAT and two UNSAT benchmark instances: wall time, steals, and idle time. The CNFs are not in the repo, so this run has not been done.</td>
         <td>Planned</td>
       </tr>
       <tr>

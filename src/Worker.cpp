@@ -37,46 +37,28 @@ void Worker::clearInterrupt() { solver_->clearInterrupt(); }
 DivisionSolver& Worker::solver() { return *solver_; }
 
 Minisat::Var Worker::pickDivisionVar(DivisionHeuristic heuristic) const {
-    
-    // flip count (ignored for now)
-    if (heuristic != DivisionHeuristic::Activity) return Minisat::var_Undef;
-
     const int var_count = solver_->nVars();
+    std::vector<char> in_cube(static_cast<std::size_t>(var_count), 0);
+    for (Minisat::Lit lit : current_cube_.assumptions) {
+        const Minisat::Var v = Minisat::var(lit);
+        if (v >= 0 && v < var_count) in_cube[static_cast<std::size_t>(v)] = 1;
+    }
 
-    /*
-    mark variables that in the cube with true, init as false
-    */
-   std::vector<bool> in_cube(static_cast<std::size_t>(var_count), false);
-   for (Minisat::Lit lit: current_cube_.assumptions) {
-    const Minisat::Var v = Minisat::var(lit);
-    if (v >= 0 && v < var_count) in_cube[static_cast<std::size_t>(v)] = true;
-   }
-
-   Minisat::Var best = Minisat::var_Undef; // highest activity seen so far
-   double best_activity = 0.0;
-   Minisat::Var lowest_index = Minisat::var_Undef; // lowest eligible index
-
-   for (Minisat:: Var v = 0; v < var_count; ++v) {
-        // skip vars in cube
+    Minisat::Var best = Minisat::var_Undef;
+    double best_score = 0.0;
+    Minisat::Var lowest_index = Minisat::var_Undef;
+    for (Minisat::Var v = 0; v < var_count; ++v) {
         if (in_cube[static_cast<std::size_t>(v)]) continue;
-
-        // skip vars at decision level 0 (only eval l_Undef)
         if (solver_->value(v) != Minisat::l_Undef) continue;
-
-        // lowest eligible index
-        if (lowest_index == Minisat::var_Undef) lowest_index  = v;
-
-        // find highest activity
-        const double a = solver_->activityOf(v);
-        if (a > best_activity) {
-            best_activity = a;
+        if (lowest_index == Minisat::var_Undef) lowest_index = v;
+        const double score = heuristic == DivisionHeuristic::FlipCount
+                                 ? static_cast<double>(solver_->flipsOf(v))
+                                 : solver_->activityOf(v);
+        if (score > best_score) {
+            best_score = score;
             best = v;
         }
-
-   }
-
-    // fallback to lowest eligible index if all candidates had 0 activity
+    }
+    // No variable has been touched yet. Split on the lowest index that is still free.
     return best != Minisat::var_Undef ? best : lowest_index;
-
-
 }

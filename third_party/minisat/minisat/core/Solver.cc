@@ -130,6 +130,10 @@ Var Solver::newVar(lbool upol, bool dvar)
     assigns  .insert(v, l_Undef);
     vardata  .insert(v, mkVarData(CRef_Undef, 0));
     activity .insert(v, rnd_init_act ? drand(random_seed) * 0.00001 : 0);
+    flips    .insert(v, 0);
+    last_polarity.insert(v, 0);
+    flips[v] = 0;
+    last_polarity[v] = 0;
     seen     .insert(v, 0);
     polarity .insert(v, true);
     user_pol .insert(v, upol);
@@ -486,8 +490,12 @@ void Solver::analyzeFinal(Lit p, LSet& out_conflict)
 void Solver::uncheckedEnqueue(Lit p, CRef from)
 {
     assert(value(p) == l_Undef);
-    assigns[var(p)] = lbool(!sign(p));
-    vardata[var(p)] = mkVarData(from, decisionLevel());
+    const Var x = var(p);
+    const char pol = sign(p) ? 2 : 1;
+    if (last_polarity[x] != 0 && last_polarity[x] != pol) flips[x]++;
+    last_polarity[x] = pol;
+    assigns[x] = lbool(!sign(p));
+    vardata[x] = mkVarData(from, decisionLevel());
     trail.push_(p);
 }
 
