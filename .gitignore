@@ -8,5 +8,7 @@ results/*
 !results/selected_instances.tsv
 !results/static_summary.tsv
 !results/static_worker_times.tsv
+!results/dynamic_heuristic.tsv
+!results/dynamic_heuristic_runs.tsv
 /minisat
 sat-cnf/

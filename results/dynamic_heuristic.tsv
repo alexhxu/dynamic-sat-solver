@@ -1,0 +1,17 @@
+instance	expected	heuristic	workers	min_runtime	trials	median_rep	result	wall_seconds	idle_seconds	steals	cubes_generated	interrupt_latency_seconds	host	cores
+countbitsrotate016	UNSAT	activity	4	1	3	1	UNSAT	2.68933	1.67412	2	6	9.444e-05	ghc33	8
+countbitsrotate016	UNSAT	activity	8	1	3	3	UNSAT	0.900894	0.260705	0	8	0	ghc33	8
+countbitsrotate016	UNSAT	flip	4	1	3	3	UNSAT	2.74312	1.70775	2	6	7.72225e-05	ghc33	8
+countbitsrotate016	UNSAT	flip	8	1	3	2	UNSAT	0.892776	0.197789	0	8	0	ghc33	8
+schup-l2s-abp4-1-k31	UNSAT	activity	4	1	3	1	UNSAT	12.7639	33.2296	8	12	7.47893e-05	ghc33	8
+schup-l2s-abp4-1-k31	UNSAT	activity	8	1	3	1	UNSAT	16.5698	107.905	11	19	0.000225114	ghc33	8
+schup-l2s-abp4-1-k31	UNSAT	flip	4	1	3	2	UNSAT	14.3196	30.6309	5	9	0.000128711	ghc33	8
+schup-l2s-abp4-1-k31	UNSAT	flip	8	1	3	2	UNSAT	14.6988	89.5054	5	13	0.000126381	ghc33	8
+q_query_3_L60_coli.sat	SAT	activity	4	1	3	1	SAT	8.01889	17.0129	1	5	0.000138421	ghc33	8
+q_query_3_L60_coli.sat	SAT	activity	8	1	3	3	SAT	10.0546	61.2545	1	9	6.2273e-05	ghc33	8
+q_query_3_L60_coli.sat	SAT	flip	4	1	3	3	SAT	3.96346	8.9026	1	5	0.00013476	ghc33	8
+q_query_3_L60_coli.sat	SAT	flip	8	1	3	3	SAT	4.00893	24.9807	1	9	8.6931e-05	ghc33	8
+UTI-15-5p1	SAT	activity	4	1	3	2	SAT	12.7059	26.2936	1	5	0.000671589	ghc33	8
+UTI-15-5p1	SAT	activity	8	1	3	2	SAT	84.4698	509.95	6	14	0.00108502	ghc33	8
+UTI-15-5p1	SAT	flip	4	1	3	3	SAT	29.3314	59.5433	1	5	0.000400164	ghc33	8
+UTI-15-5p1	SAT	flip	8	1	3	3	SAT	29.7937	179.313	1	9	0.000324236	ghc33	8

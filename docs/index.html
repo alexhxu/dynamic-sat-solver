@@ -41,11 +41,10 @@
       session is Friday, December 11, 5:30&ndash;8:30pm.
     </p>
     <p>
-      As of December 3, static and dynamic partitioning both run. Dynamic mode
-      keeps workers alive and splits the longest-running cube after
-      <code>--min-runtime</code>, using either the activity heuristic or the
-      flip-count heuristic. The benchmark CNFs are not in the repo, so the
-      activity-versus-flip comparison on those instances has not been run.
+      As of December 3, static and dynamic partitioning both run. The
+      activity-versus-flip comparison, three trials at 4 and 8 workers with
+      <code>--min-runtime 1</code>, is in
+      <code>results/dynamic_heuristic.tsv</code>. It was run on ghc33.
     </p>
     <table>
       <tr><th>When</th><th>Who</th><th>Task</th><th>State</th></tr>
@@ -151,11 +150,11 @@
         <td>Flip-count heuristic. An assignment that changes a variable's polarity increments <code>Solver::flips</code>. <code>--heuristic flip</code> selects the free variable with the highest count. Checked on an interrupted search.</td>
         <td>Done</td>
       </tr>
-      <tr>
+      <tr class="done">
         <td class="when">Dec 3&ndash;6</td>
         <td class="who">Alex</td>
-        <td>Compare activity and flip-count at 4 and 8 workers on two SAT and two UNSAT benchmark instances: wall time, steals, and idle time. The CNFs are not in the repo, so this run has not been done.</td>
-        <td>Planned</td>
+        <td>Compare activity and flip-count at 4 and 8 workers, three trials, <code>--min-runtime 1</code>, on ghc33. Median wall time, steals, and idle time are in <code>results/dynamic_heuristic.tsv</code>. All 48 runs returned the expected answer.</td>
+        <td>Done</td>
       </tr>
       <tr>
         <td class="when">Dec 3&ndash;6</td>
