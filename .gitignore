@@ -2,3 +2,10 @@ build/
 *.o
 *.dSYM/
 .DS_Store
+.vscode/
+build-local/
+results/*
+!results/selected_instances.tsv
+!results/static_summary.tsv
+!results/static_worker_times.tsv
+/minisat
