@@ -14,4 +14,11 @@ void Metrics::print() const {
         std::cout << "c worker_seconds " << worker_id << ' '
         << worker_seconds[worker_id] << '\n';
     }
+
+    for (std::size_t worker_id = 0; worker_id < worker_idle_seconds.size(); ++worker_id) {
+        std::cout << "c worker_idle_seconds " << worker_id << ' '
+                  << worker_idle_seconds[worker_id] << '\n';
+    }
+
+
 }

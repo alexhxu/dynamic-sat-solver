@@ -1,7 +1,11 @@
 #include "Master.h"
 
 #include <chrono>
+#include <condition_variable>
+#include <deque>
+#include <functional>
 #include <memory>
+#include <mutex>
 #include <stdexcept>
 #include <thread>
 #include <utility>
@@ -32,6 +36,80 @@ std::vector<Cube> partition(int workers, int nvars) {
         cubes.push_back(std::move(children.second));
     }
     return cubes;
+}
+
+// pool struct
+struct Pool {
+
+    std::mutex mutex;
+    // workers sleep until there is cube to take
+    std::condition_variable work_ready;
+    std::condition_variable results_ready; // workers report results
+
+    std::deque<Cube> queue; // cubes not picked up yet
+    int pending = 0; // all cubes unfinished (including currently solving)
+    bool sat = false;
+    bool done = false;
+    bool any_undef = false; // at least one cube gave inconclusive result
+};
+
+
+// persistent worker thread (solve cube, reports, and waits instead of exiting)
+void runWorker(Pool& pool, Worker& worker, double& busy, double& idle,
+    const std::vector<std::unique_ptr<Worker>>& workers) {  
+        using Clock = std::chrono::steady_clock;
+
+        for (;;) {
+            Cube cube;
+            {
+                std::unique_lock<std::mutex> lock(pool.mutex);
+
+                // acquire the lock, wait for work
+                const auto idle_start = Clock::now();
+
+                // wait until pool is done or cube available
+                pool.work_ready.wait(lock, [&] { 
+                    return pool.done || !pool.queue.empty(); 
+                });
+                idle += std::chrono::duration<double>(Clock::now() - idle_start).count();
+
+                if (pool.done) return;
+
+                // take cube from queue
+                cube = std::move(pool.queue.front());
+                pool.queue.pop_front();
+                worker.clearInterrupt();
+            }   
+
+            // lock released, solve the cube
+            const auto busy_start = Clock::now();
+            const Minisat::lbool result = worker.solve(cube);
+            busy += std::chrono::duration<double>(Clock::now() - busy_start).count();
+
+            // report result to pool
+            {
+                std::lock_guard<std::mutex> lock(pool.mutex);
+                // found SAT
+                if (result == Minisat::l_True) {
+                    pool.sat = true;
+                    pool.done = true;
+                    pool.work_ready.notify_all(); // wake all sleeping workers
+                } 
+                else if (result == Minisat::l_Undef) {
+                    pool.any_undef = true; 
+                }
+                --pool.pending;
+                pool.results_ready.notify_one(); // wake master
+            }
+
+            // cancel workers outside lock solving a cube
+            if (result == Minisat::l_True) {
+                for (const std::unique_ptr<Worker>& other: workers) {
+                    if (other.get() != &worker) other->requestInterrupt();
+                }
+            }
+
+        }
 }
 
 }  // namespace
@@ -80,46 +158,50 @@ Minisat::lbool Master::solveStatic(const std::string& cnf_path, Metrics& metrics
         workers.back()->load(cnf_path);
     }
 
-    const std::vector<Cube> cubes = partition(n, workers.front()->solver().nVars());
-    std::vector<Minisat::lbool> results(n, Minisat::l_Undef);
+    // init pool and work queue
+    Pool pool;
+    for (Cube & cube: partition(n, workers.front()->solver().nVars())) {
+        pool.queue.push_back(std::move(cube));
+    }
+    pool.pending = static_cast<int>(pool.queue.size());
+
+    // init metrics
+    metrics.worker_seconds.assign(n, 0.0);
+    metrics.worker_idle_seconds.assign(n, 0.0);
+    const auto start = std::chrono::steady_clock::now();
+
+    // launch persistent workers
     std::vector<std::thread> threads;
     threads.reserve(n);
-
-    // allocate 1 slot per worker
-    metrics.worker_seconds.assign(n, 0.0);
-
-    const auto start = std::chrono::steady_clock::now();
     for (int i = 0; i < n; ++i) {
-        threads.emplace_back([&, i] {
-            const auto worker_start = std::chrono::steady_clock::now();
-            const Minisat::lbool result = workers[i]->solve(cubes[i]);
-            const auto worker_stop = std::chrono::steady_clock::now();
-
-            // record the time
-            metrics.worker_seconds[i] = 
-                std::chrono::duration<double>(worker_stop - worker_start).count();
-                
-            results[i] = result;
-            if (result == Minisat::l_True) {
-                for (int j = 0; j < n; ++j) {
-                    if (j != i) workers[j]->requestInterrupt();
-                }
-            }
-        });
+        threads.emplace_back(runWorker, std::ref(pool), std::ref(*workers[i]),
+            std::ref(metrics.worker_seconds[i]),
+            std::ref(metrics.worker_idle_seconds[i]), 
+            std::cref(workers));
     }
-    for (std::thread& thread : threads) thread.join();
+    
+    {
+        std::unique_lock<std::mutex> lock(pool.mutex);
+        // master waits until a worker reports SAT or no more cubes
+        pool.results_ready.wait(lock, [&] {
+            return pool.sat || pool.pending == 0;
+        });
+        pool.done = true;
+        pool.work_ready.notify_all();
+    }
+
+    for (std::thread& thread: threads) thread.join();
     const auto stop = std::chrono::steady_clock::now();
 
+    // calculate metrics
     metrics.wall_seconds = std::chrono::duration<double>(stop - start).count();
     metrics.cubes_generated = n;
+    metrics.idle_seconds = 0.0;
+    for (double seconds:metrics.worker_idle_seconds) metrics.idle_seconds += seconds;
 
-    bool sat = false;
-    bool all_unsat = true;
-    for (Minisat::lbool result : results) {
-        if (result == Minisat::l_True) sat = true;
-        if (result != Minisat::l_False) all_unsat = false;
-    }
-    if (sat) return Minisat::l_True;
-    if (all_unsat) return Minisat::l_False;
-    return Minisat::l_Undef;
+    // return SAT result
+    if (pool.sat) return Minisat::l_True;
+    if (pool.any_undef) return Minisat::l_Undef;
+    return Minisat::l_False;
+
 }

@@ -5,7 +5,8 @@
 // scheduler that produces them is implemented.
 struct Metrics {
     double wall_seconds = 0.0;
-    std::vector<double> worker_seconds;
+    std::vector<double> worker_seconds; // busy time
+    std::vector<double> worker_idle_seconds; // idle time per worker
     double idle_seconds = 0.0;
     int cubes_generated = 0;
     int steals = 0;
