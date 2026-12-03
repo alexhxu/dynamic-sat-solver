@@ -5,6 +5,7 @@
 
 #include "Cube.h"
 #include "SchedulerConfig.h"
+#include "Division.h"
 #include "minisat/core/Solver.h"
 
 // One MiniSat instance. Owns its own clause database. Parallel workers will
@@ -36,13 +37,13 @@ public:
     const Cube& currentCube() const { return current_cube_; }
 
     int id() const { return id_; }
-    Minisat::Solver& solver();
+    DivisionSolver& solver();
 
-    // Returns var_Undef until a DivisionHeuristic is implemented.
+    // split on currentCube(), return var_Undef when there is nothign left to split
     Minisat::Var pickDivisionVar(DivisionHeuristic heuristic) const;
 
 private:
     int id_;
-    std::unique_ptr<Minisat::Solver> solver_;
+    std::unique_ptr<DivisionSolver> solver_;
     Cube current_cube_;
 };
