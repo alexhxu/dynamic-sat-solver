@@ -58,7 +58,7 @@ Exit codes follow the SAT competition convention: 10 satisfiable, 20 unsatisfiab
 
 ## Next
 
-1. Learned-clause sharing. The sweep script covers the modes that already run:
+1. Learned-clause sharing. The ghc33 sweep of the modes that already run is in `results/sweep.csv`, with medians in `results/sweep_median.csv`. Regenerate it with:
 
 ```bash
 scripts/sweep.sh /tmp/sat-cnf results/sweep.csv

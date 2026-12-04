@@ -10,5 +10,7 @@ results/*
 !results/static_worker_times.tsv
 !results/dynamic_heuristic.tsv
 !results/dynamic_heuristic_runs.tsv
+!results/sweep.csv
+!results/sweep_median.csv
 /minisat
 sat-cnf/

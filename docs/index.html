@@ -41,10 +41,10 @@
       session is Friday, December 11, 5:30&ndash;8:30pm.
     </p>
     <p>
-      As of December 3, static and dynamic partitioning both run. The
-      activity-versus-flip comparison, three trials at 4 and 8 workers with
-      <code>--min-runtime 1</code>, is in
-      <code>results/dynamic_heuristic.tsv</code>. It was run on ghc33.
+      As of December 4, the ghc33 sweep is in <code>results/sweep.csv</code>,
+      with medians in <code>results/sweep_median.csv</code>. It covers
+      sequential, static, dynamic activity, dynamic flip, and portfolio.
+      Learned-clause sharing is not in that table.
     </p>
     <table>
       <tr><th>When</th><th>Who</th><th>Task</th><th>State</th></tr>
@@ -162,11 +162,11 @@
         <td>Learned-clause sharing. A worker exports clauses of length at most 8 into a mutex-protected buffer. Peers import them at the next safe point, after a split and when the master wakes them. Compare sharing on and off on the same four instances, using wall time and conflicts.</td>
         <td>Planned</td>
       </tr>
-      <tr>
+      <tr class="done">
         <td class="when">Dec 7&ndash;9</td>
         <td class="who">Alex</td>
-        <td>Portfolio mode: each worker solves the full formula with a different <code>random_seed</code> and no cubes. The first SAT cancels the rest. UNSAT requires every worker to return UNSAT. Then a GHC script over sequential, static, dynamic-activity, dynamic-flip, dynamic-share, and portfolio, at 1, 2, 4, and 8 workers, three <code>--min-runtime</code> values for the dynamic modes, three trials. Write <code>results/*.csv</code>.</td>
-        <td>Planned</td>
+        <td>Portfolio mode, then the ghc33 sweep: sequential, static, dynamic activity, dynamic flip, and portfolio, at 1, 2, 4, and 8 workers, three trials. Dynamic modes use <code>--min-runtime</code> 0, 1, and 5. Sequential stays at one worker. 396 runs are in <code>results/sweep.csv</code>, medians in <code>results/sweep_median.csv</code>. Six <code>UTI-15-5p1</code> portfolio runs at 1 and 2 workers hit the 10-minute cap. <code>dynamic-share</code> was not run.</td>
+        <td>Done</td>
       </tr>
       <tr>
         <td class="when">Dec 7&ndash;9</td>
@@ -177,7 +177,7 @@
       <tr>
         <td class="when">Dec 7&ndash;9</td>
         <td class="who">Alma</td>
-        <td>Only if the GHC CSV is finished by Tuesday, December 8: repeat the 8-worker dynamic run at 16 and 32 cores on PSC, and add that curve to the speedup plot. Otherwise the report uses GHC only.</td>
+        <td>The GHC sweep is in <code>results/sweep.csv</code> as of December 4, before the December 8 cutoff. If there is time: repeat the 8-worker dynamic run at 16 and 32 cores on PSC, and add that curve to the speedup plot. Otherwise the report uses GHC only.</td>
         <td>Planned</td>
       </tr>
       <tr>
