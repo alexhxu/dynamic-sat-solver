@@ -23,7 +23,7 @@ void ClauseStore::add(int worker, const Minisat::vec<Minisat::Lit>& clause) {
 
 }
 
-void ClauseStore::copySince(int id, std::size_t& worker_ptr, std::vector<std::vector<Minisat::Lit>>& out) {
+void ClauseStore::copySince(int id, std::size_t& worker_ptr, std::vector<std::vector<Minisat::Lit>>& out) const {
     
     out.clear();
     std::lock_guard<std::mutex> lock(mutex_);

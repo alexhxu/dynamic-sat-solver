@@ -13,5 +13,10 @@ struct Metrics {
     double interrupt_latency_seconds = 0.0;
     double max_interrupt_latency_seconds = 0.0;
 
+    long long conflicts = 0;
+    long long clauses_shared = 0;
+    long long clauses_dropped = 0;
+    long long clauses_imported = 0;
+
     void print() const;
 };

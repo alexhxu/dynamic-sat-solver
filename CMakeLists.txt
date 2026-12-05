@@ -26,6 +26,7 @@ target_compile_options(minisat PRIVATE -w)
 target_compile_options(minisat PUBLIC -Wno-reserved-user-defined-literal)
 
 add_library(dss_core STATIC
+    src/Clause.cpp
     src/Cube.cpp
     src/Worker.cpp
     src/Master.cpp
@@ -66,5 +67,13 @@ target_link_libraries(test_portfolio PRIVATE dss_core)
 target_compile_options(test_portfolio PRIVATE -Wall -Wextra -Wpedantic)
 add_test(NAME portfolio
     COMMAND test_portfolio
+        ${CMAKE_SOURCE_DIR}/benches/smoke-sat.cnf
+        ${CMAKE_SOURCE_DIR}/benches/smoke-unsat.cnf)
+
+add_executable(test_sharing tests/test_sharing.cpp)
+target_link_libraries(test_sharing PRIVATE dss_core)
+target_compile_options(test_sharing PRIVATE -Wall -Wextra -Wpedantic)
+add_test(NAME clause_sharing
+    COMMAND test_sharing
         ${CMAKE_SOURCE_DIR}/benches/smoke-sat.cnf
         ${CMAKE_SOURCE_DIR}/benches/smoke-unsat.cnf)

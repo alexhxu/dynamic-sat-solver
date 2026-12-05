@@ -11,6 +11,7 @@
 #include <utility>
 #include <vector>
 
+#include "Clause.h"
 #include "Cube.h"
 #include "Worker.h"
 
@@ -83,6 +84,7 @@ void runWorker(Pool& pool, Worker& worker, double& busy, double& idle,
 
             // lock released, solve the cube
             const auto busy_start = Clock::now();
+            worker.importClauses();
             const Minisat::lbool result = worker.solve(cube);
             busy += std::chrono::duration<double>(Clock::now() - busy_start).count();
 
@@ -112,6 +114,21 @@ void runWorker(Pool& pool, Worker& worker, double& busy, double& idle,
         }
 }
 
+    void SolverStats(
+        const std::vector<std::unique_ptr<Worker>>& workers,
+        const ClauseStore* store,
+        Metrics& metrics) {
+
+        for (const std::unique_ptr<Worker>& worker : workers) {
+            metrics.conflicts += static_cast<long long>(worker->solver().conflicts);
+            metrics.clauses_imported += worker->clausesImported();
+        }
+
+        if (store != nullptr) {
+            metrics.clauses_shared = static_cast<long long>(store->size());
+            metrics.clauses_dropped = static_cast<long long>(store->dropped());
+        }
+    }
 }  // namespace
 
 Master::Master(SchedulerConfig config) : config_(config) {}
@@ -120,8 +137,9 @@ Minisat::lbool Master::solve(const std::string& cnf_path, Metrics& metrics) {
     if (config_.workers < 1) {
         throw std::runtime_error("workers must be at least 1");
     }
-    if (config_.share_clauses) {
-        throw std::runtime_error("clause sharing is not implemented");
+    if (config_.share_clauses && config_.mode != Mode::Static &&
+        config_.mode != Mode::Dynamic) {
+        throw std::runtime_error("dynamic/static unspecified for clause sharing");
     }
     if (config_.mode == Mode::Sequential && config_.workers != 1) {
         throw std::runtime_error("sequential mode uses one worker");
@@ -149,15 +167,23 @@ Minisat::lbool Master::solveSequential(const std::string& cnf_path, Metrics& met
     metrics.wall_seconds = std::chrono::duration<double>(stop - start).count();
     metrics.worker_seconds = {metrics.wall_seconds};
     metrics.cubes_generated = 1;
+    metrics.conflicts = static_cast<long long>(worker.solver().conflicts);
     return result;
 }
 
 Minisat::lbool Master::solveStatic(const std::string& cnf_path, Metrics& metrics) {
     const int n = config_.workers;
+
+    ClauseStore store;
+
     std::vector<std::unique_ptr<Worker>> workers;
     workers.reserve(n);
+
     for (int i = 0; i < n; ++i) {
         workers.push_back(std::make_unique<Worker>(i));
+
+        if (config_.share_clauses) workers.back()->setClauseStore(&store);
+
         workers.back()->load(cnf_path);
     }
 
@@ -203,6 +229,7 @@ Minisat::lbool Master::solveStatic(const std::string& cnf_path, Metrics& metrics
     for (double seconds:metrics.worker_idle_seconds) metrics.idle_seconds += seconds;
 
     // return SAT result
+    SolverStats(workers, config_.share_clauses ? &store : nullptr, metrics);
     if (pool.sat) return Minisat::l_True;
     if (pool.any_undef) return Minisat::l_Undef;
     return Minisat::l_False;
@@ -213,10 +240,16 @@ Minisat::lbool Master::solveDynamic(const std::string& cnf_path, Metrics& metric
     using clock = std::chrono::steady_clock;
     const int n = config_.workers;
 
+    ClauseStore store;
+
     std::vector<std::unique_ptr<Worker>> workers;
     workers.reserve(n);
+
     for (int i = 0; i < n; ++i) {
         workers.push_back(std::make_unique<Worker>(i));
+
+        if (config_.share_clauses) workers.back()->setClauseStore(&store);
+
         workers.back()->load(cnf_path);
     }
     const std::vector<Cube> initial = partition(n, workers.front()->solver().nVars());
@@ -293,6 +326,7 @@ Minisat::lbool Master::solveDynamic(const std::string& cnf_path, Metrics& metric
                 }
 
                 const auto began = clock::now();
+                workers[i]->importClauses();
                 const Minisat::lbool result = workers[i]->solve(cube);
                 const auto ended = clock::now();
                 {
@@ -443,6 +477,9 @@ Minisat::lbool Master::solveDynamic(const std::string& cnf_path, Metrics& metric
     metrics.steals = steals;
     metrics.interrupt_latency_seconds = latency_n == 0 ? 0.0 : latency_sum / latency_n;
     metrics.max_interrupt_latency_seconds = latency_max;
+
+    SolverStats(workers, config_.share_clauses ? &store : nullptr, metrics);
+
     return sat ? Minisat::l_True : Minisat::l_False;
 }
 
@@ -513,6 +550,7 @@ Minisat::lbool Master::solvePortfolio(const std::string& cnf_path, Metrics& metr
     metrics.cubes_generated = 0;
     metrics.steals = 0;
     metrics.idle_seconds = 0.0;
+    SolverStats(workers, nullptr, metrics);
 
     if (sync.sat) return Minisat::l_True;
     if (sync.undef) return Minisat::l_Undef;

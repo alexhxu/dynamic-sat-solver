@@ -32,4 +32,4 @@ class ClauseStore {
         mutable std::mutex mutex_;
         std::vector<Clause> entries_; // accepted clauses
         std::size_t dropped_ = 0;
-}
+};

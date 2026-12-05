@@ -12,7 +12,7 @@ MINISAT=(third_party/minisat/minisat/utils/Options.cc
          third_party/minisat/minisat/utils/System.cc
          third_party/minisat/minisat/core/Solver.cc
          third_party/minisat/minisat/simp/SimpSolver.cc)
-CORE=(src/Cube.cpp src/Worker.cpp src/Master.cpp src/Metrics.cpp)
+CORE=(src/Clause.cpp src/Cube.cpp src/Worker.cpp src/Master.cpp src/Metrics.cpp)
 
 clang++ "${FLAGS[@]}" "${MINISAT[@]}" "${CORE[@]}" src/main.cpp -lz -o build-local/dssolver
 clang++ "${FLAGS[@]}" "${MINISAT[@]}" "${CORE[@]}" tests/test_interrupt.cpp -lz -o build-local/test_interrupt

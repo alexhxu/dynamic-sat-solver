@@ -16,5 +16,7 @@ results/*
 !results/dynamic_tables.md
 !results/static.tsv
 !results/static_tables.md
+!results/learn.tsv
+!results/clause_tables.md
 /minisat
 sat-cnf/
