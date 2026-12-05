@@ -11,6 +11,7 @@ struct Metrics {
     int cubes_generated = 0;
     int steals = 0;
     double interrupt_latency_seconds = 0.0;
+    double max_interrupt_latency_seconds = 0.0;
 
     void print() const;
 };

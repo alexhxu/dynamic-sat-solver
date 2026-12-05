@@ -311,6 +311,7 @@ Minisat::lbool Master::solveDynamic(const std::string& cnf_path, Metrics& metric
     int steals = 0;
     int cubes = n;
     double latency_sum = 0.0;
+    double latency_max = 0.0;
     int latency_n = 0;
     bool sat = false;
 
@@ -396,9 +397,14 @@ Minisat::lbool Master::solveDynamic(const std::string& cnf_path, Metrics& metric
                     continue;
                 }
 
-                latency_sum += std::chrono::duration<double>(ev.returned - shared.interrupt_sent[ev.id])
+                const double latency = std::chrono::duration<double>(ev.returned - shared.interrupt_sent[ev.id])
                                    .count();
+                latency_sum += latency;
                 latency_n++;
+
+                // update max
+                if (latency > latency_max) latency_max = latency;
+
                 const int idle_id = shared.steal_for[ev.id];
                 shared.steal_sent[ev.id] = 0;
                 shared.steal_for[ev.id] = -1;
@@ -436,6 +442,7 @@ Minisat::lbool Master::solveDynamic(const std::string& cnf_path, Metrics& metric
     metrics.cubes_generated = cubes;
     metrics.steals = steals;
     metrics.interrupt_latency_seconds = latency_n == 0 ? 0.0 : latency_sum / latency_n;
+    metrics.max_interrupt_latency_seconds = latency_max;
     return sat ? Minisat::l_True : Minisat::l_False;
 }
 
