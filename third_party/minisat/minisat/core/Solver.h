@@ -69,7 +69,11 @@ public:
     bool    solve        (Lit p, Lit q);            // Search for a model that respects two assumptions.
     bool    solve        (Lit p, Lit q, Lit r);     // Search for a model that respects three assumptions.
     bool    okay         () const;                  // FALSE means solver is in a conflicting state
-
+    // ADD: for parallel clause sharing
+    virtual void onLearnt(const vec<Lit>& learnt) {
+        (void)learnt;
+    } // call wheneevr learnt clause is generated
+    
     bool    implies      (const vec<Lit>& assumps, vec<Lit>& out);
 
     // Iterate over clauses and top-level assignments:

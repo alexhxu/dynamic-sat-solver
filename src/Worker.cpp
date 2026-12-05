@@ -18,6 +18,9 @@ void Worker::setRandomSeed(double seed) {
 void Worker::load(const std::string& cnf_path) {
     solver_ = std::make_unique<DivisionSolver>();
     solver_->verbosity = 0;
+
+    solver_->shareTo(store_, id_);
+
     if (diversify_) {
         solver_->random_seed = random_seed_;
         solver_->rnd_pol = true;
@@ -70,4 +73,44 @@ Minisat::Var Worker::pickDivisionVar(DivisionHeuristic heuristic) const {
     }
     // No variable has been touched yet. Split on the lowest index that is still free.
     return best != Minisat::var_Undef ? best : lowest_index;
+}
+
+void Worker::setClauseStore(ClauseStore* store) {
+    store_ = store;
+    if (solver_) solver_->shareTo(store_, id_);
+}
+
+int Worker::importClauses() {
+
+    // enabled sharing
+    if (store_ == nullptr) return 0;
+
+    store_->copySince(id_, import_examined_, import_buffer_);
+
+    Minisat::vec<Minisat::Lit> clause;
+    int added = 0;
+
+    for (const std::vector<Minisat::Lit>& shared : import_buffer_) {
+        clause.clear();
+        bool known_vars = true;
+
+        // validate the vars
+        for (Minisat::Lit lit : shared) {
+            if (Minisat::var(lit) >= solver_->nVars()) {
+                known_vars = false;
+                break;
+            }
+            clause.push(lit);
+        }
+
+        if (!known_vars) continue;
+
+        // insert clause into minisat
+        if (!solver_->addClause_(clause)) break; // if false, need to report UNSAT
+
+        ++added;
+    }
+
+    clauses_imported_ += added;
+    return added;
 }

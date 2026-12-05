@@ -724,6 +724,7 @@ lbool Solver::search(int nof_conflicts)
 
             learnt_clause.clear();
             analyze(confl, learnt_clause, backtrack_level);
+            onLearnt(learnt_clause);
             cancelUntil(backtrack_level);
 
             if (learnt_clause.size() == 1){

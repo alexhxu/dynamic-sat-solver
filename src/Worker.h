@@ -1,8 +1,11 @@
 #pragma once
 
+#include <cstddef>
 #include <memory>
 #include <string>
+#include <vector>
 
+#include "Clause.h"
 #include "Cube.h"
 #include "SchedulerConfig.h"
 #include "Division.h"
@@ -43,10 +46,26 @@ public:
     // split on currentCube(), return var_Undef when there is nothign left to split
     Minisat::Var pickDivisionVar(DivisionHeuristic heuristic) const;
 
+    // connect worker to shared store
+    void setClauseStore(ClauseStore* store);
+
+    // retrieve and add new available clauses
+    int importClauses();
+
+    // successful imports
+    int clausesImported() const {
+        return clauses_imported_;
+    }
+
 private:
     int id_;
     std::unique_ptr<DivisionSolver> solver_;
     Cube current_cube_;
     bool diversify_ = false;
     double random_seed_ = 0.0;
+    
+    ClauseStore* store_ = nullptr;
+    std::size_t import_examined_ = 0; // num examined clauses
+    std::vector<std::vector<Minisat::Lit>> import_buffer_;
+    int clauses_imported_ = 0;
 };
