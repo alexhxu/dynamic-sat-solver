@@ -77,7 +77,8 @@ th, td {
   vertical-align: top;
 }
 th { background: var(--code-bg); white-space: nowrap; }
-td.who, td.when { white-space: nowrap; }
+td.who, td.when, th.num, td.num { white-space: nowrap; }
+th.num, td.num { text-align: right; }
 tr.done td { background: #f3f7f3; }
 
 .milestone { font-weight: 600; color: var(--accent); }
