@@ -503,6 +503,7 @@ Minisat::lbool Master::solvePortfolio(const std::string& cnf_path, Metrics& metr
         std::condition_variable cv;
         int finished = 0;
         bool sat = false;
+        bool unsat = false;
         bool undef = false;
     } sync;
 
@@ -525,7 +526,12 @@ Minisat::lbool Master::solvePortfolio(const std::string& cnf_path, Metrics& metr
                 if (result == Minisat::l_True) {
                     sync.sat = true;
                     won = true;
-                } else if (result != Minisat::l_False) {
+                } else if (result == Minisat::l_False) {
+                    // Every worker holds the whole formula and an empty cube,
+                    // so one UNSAT is already a complete proof.
+                    sync.unsat = true;
+                    won = true;
+                } else {
                     sync.undef = true;
                 }
                 ++sync.finished;
@@ -541,7 +547,7 @@ Minisat::lbool Master::solvePortfolio(const std::string& cnf_path, Metrics& metr
 
     {
         std::unique_lock<std::mutex> lock(sync.mutex);
-        sync.cv.wait(lock, [&] { return sync.sat || sync.finished == n; });
+        sync.cv.wait(lock, [&] { return sync.sat || sync.unsat || sync.finished == n; });
     }
     for (const std::unique_ptr<Worker>& worker : workers) worker->requestInterrupt();
     for (std::thread& thread : threads) thread.join();
@@ -552,7 +558,9 @@ Minisat::lbool Master::solvePortfolio(const std::string& cnf_path, Metrics& metr
     metrics.idle_seconds = 0.0;
     SolverStats(workers, nullptr, metrics);
 
+    // A finished worker's answer beats the l_Undef returned by workers that
+    // the winner interrupted.
     if (sync.sat) return Minisat::l_True;
-    if (sync.undef) return Minisat::l_Undef;
-    return Minisat::l_False;
+    if (sync.unsat) return Minisat::l_False;
+    return Minisat::l_Undef;
 }

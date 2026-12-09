@@ -115,5 +115,39 @@ int main(int argc, char** argv) {
         std::remove(cnf.c_str());
     }
 
+    {
+        // UNSAT stops at the first proof. The workers it interrupts return
+        // l_Undef, and that must never replace the l_False answer. Random
+        // polarity makes the workers finish at different times, so repeat.
+        const std::string path = "test_portfolio_php_unsat.cnf";
+        const int pigeons = 8;
+        const int holes = pigeons - 1;
+        auto var = [holes](int p, int h) { return p * holes + h + 1; };
+        {
+            std::ofstream out(path);
+            out << "p cnf " << pigeons * holes << " "
+                << pigeons + holes * pigeons * (pigeons - 1) / 2 << "\n";
+            for (int p = 0; p < pigeons; ++p) {
+                for (int h = 0; h < holes; ++h) out << var(p, h) << " ";
+                out << "0\n";
+            }
+            for (int h = 0; h < holes; ++h) {
+                for (int p = 0; p < pigeons; ++p) {
+                    for (int q = p + 1; q < pigeons; ++q) {
+                        out << -var(p, h) << " " << -var(q, h) << " 0\n";
+                    }
+                }
+            }
+        }
+        bool all_unsat = true;
+        for (int trial = 0; trial < 5; ++trial) {
+            for (int workers : {2, 4, 8}) {
+                if (solve(Mode::Portfolio, workers, path) != Minisat::l_False) all_unsat = false;
+            }
+        }
+        check(all_unsat, "portfolio returns UNSAT for pigeonhole when the winner interrupts the rest");
+        std::remove(path.c_str());
+    }
+
     return failures == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
 }
