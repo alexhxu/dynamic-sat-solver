@@ -3,7 +3,6 @@ countbitsrotate016	UNSAT	sequential	na	1	na	1	UNSAT	16.2037	0	0	1	0	ghc33	8
 countbitsrotate016	UNSAT	sequential	na	1	na	2	UNSAT	16.3145	0	0	1	0	ghc33	8
 countbitsrotate016	UNSAT	sequential	na	1	na	3	UNSAT	16.3686	0	0	1	0	ghc33	8
 countbitsrotate016	UNSAT	static	na	1	na	1	UNSAT	16.2092	7.5612e-05	0	1	0	ghc33	8
-countbitsrotate016	UNSAT	portfolio	na	1	na	1	UNSAT	17.6315	0	0	0	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	1	0	1	UNSAT	16.2666	7.7994e-05	0	1	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	1	1	1	UNSAT	16.263	8.2049e-05	0	1	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	1	5	1	UNSAT	16.2734	8.2685e-05	0	1	0	ghc33	8
@@ -11,7 +10,6 @@ countbitsrotate016	UNSAT	dynamic	flip	1	0	1	UNSAT	16.1618	8.0624e-05	0	1	0	ghc33
 countbitsrotate016	UNSAT	dynamic	flip	1	1	1	UNSAT	16.1864	8.5414e-05	0	1	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	flip	1	5	1	UNSAT	16.1878	8.2856e-05	0	1	0	ghc33	8
 countbitsrotate016	UNSAT	static	na	1	na	2	UNSAT	16.3169	8.8582e-05	0	1	0	ghc33	8
-countbitsrotate016	UNSAT	portfolio	na	1	na	2	UNSAT	17.634	0	0	0	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	1	0	2	UNSAT	16.1685	8.4765e-05	0	1	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	1	1	2	UNSAT	16.2809	8.0953e-05	0	1	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	1	5	2	UNSAT	16.3929	8.1304e-05	0	1	0	ghc33	8
@@ -19,7 +17,6 @@ countbitsrotate016	UNSAT	dynamic	flip	1	0	2	UNSAT	16.1808	8.0426e-05	0	1	0	ghc33
 countbitsrotate016	UNSAT	dynamic	flip	1	1	2	UNSAT	16.272	8.5748e-05	0	1	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	flip	1	5	2	UNSAT	16.2835	7.8865e-05	0	1	0	ghc33	8
 countbitsrotate016	UNSAT	static	na	1	na	3	UNSAT	16.1894	7.8907e-05	0	1	0	ghc33	8
-countbitsrotate016	UNSAT	portfolio	na	1	na	3	UNSAT	17.6717	0	0	0	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	1	0	3	UNSAT	16.3664	8.3176e-05	0	1	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	1	1	3	UNSAT	16.1727	7.8876e-05	0	1	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	1	5	3	UNSAT	16.2114	8.9573e-05	0	1	0	ghc33	8
@@ -27,7 +24,6 @@ countbitsrotate016	UNSAT	dynamic	flip	1	0	3	UNSAT	16.3331	7.9143e-05	0	1	0	ghc33
 countbitsrotate016	UNSAT	dynamic	flip	1	1	3	UNSAT	16.3949	8.4584e-05	0	1	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	flip	1	5	3	UNSAT	16.1607	8.1585e-05	0	1	0	ghc33	8
 countbitsrotate016	UNSAT	static	na	2	na	1	UNSAT	5.35175	0.263227	0	2	0	ghc33	8
-countbitsrotate016	UNSAT	portfolio	na	2	na	1	UNSAT	23.3575	0	0	0	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	2	0	1	UNSAT	5.43946	0.00191339	13	15	5.95579e-05	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	2	1	1	UNSAT	6.50112	1.10537	2	4	0.000139338	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	2	5	1	UNSAT	6.91325	1.62215	1	3	6.7865e-05	ghc33	8
@@ -35,7 +31,6 @@ countbitsrotate016	UNSAT	dynamic	flip	2	0	1	UNSAT	5.62207	0.00256792	17	19	7.925
 countbitsrotate016	UNSAT	dynamic	flip	2	1	1	UNSAT	6.34997	0.999826	2	4	3.48575e-05	ghc33	8
 countbitsrotate016	UNSAT	dynamic	flip	2	5	1	UNSAT	7.18369	1.85204	1	3	8.707e-05	ghc33	8
 countbitsrotate016	UNSAT	static	na	2	na	2	UNSAT	5.4227	0.307704	0	2	0	ghc33	8
-countbitsrotate016	UNSAT	portfolio	na	2	na	2	UNSAT	23.2029	0	0	0	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	2	0	2	UNSAT	6.01312	0.00208301	12	14	9.18518e-05	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	2	1	2	UNSAT	6.5449	0.871737	2	4	9.86485e-05	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	2	5	2	UNSAT	7.01322	1.72891	1	3	0.000134185	ghc33	8
@@ -43,7 +38,6 @@ countbitsrotate016	UNSAT	dynamic	flip	2	0	2	UNSAT	5.58651	0.00302784	14	16	0.000
 countbitsrotate016	UNSAT	dynamic	flip	2	1	2	UNSAT	6.36778	0.981562	2	4	0.000136256	ghc33	8
 countbitsrotate016	UNSAT	dynamic	flip	2	5	2	UNSAT	7.28145	1.91332	1	3	9.8265e-05	ghc33	8
 countbitsrotate016	UNSAT	static	na	2	na	3	UNSAT	5.35161	0.25744	0	2	0	ghc33	8
-countbitsrotate016	UNSAT	portfolio	na	2	na	3	UNSAT	23.2971	0	0	0	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	2	0	3	UNSAT	5.83799	0.00287231	13	15	0.000126247	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	2	1	3	UNSAT	6.63466	1.21384	2	4	8.9454e-05	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	2	5	3	UNSAT	6.9133	1.57614	1	3	0.000165554	ghc33	8
@@ -51,7 +45,6 @@ countbitsrotate016	UNSAT	dynamic	flip	2	0	3	UNSAT	5.65755	0.00218968	11	13	9.537
 countbitsrotate016	UNSAT	dynamic	flip	2	1	3	UNSAT	6.32793	0.979452	2	4	8.90215e-05	ghc33	8
 countbitsrotate016	UNSAT	dynamic	flip	2	5	3	UNSAT	7.2939	1.97572	1	3	7.0146e-05	ghc33	8
 countbitsrotate016	UNSAT	static	na	4	na	1	UNSAT	1.93426	0.131408	0	4	0	ghc33	8
-countbitsrotate016	UNSAT	portfolio	na	4	na	1	UNSAT	24.1997	0	0	0	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	4	0	1	UNSAT	2.26687	0.00741148	29	33	0.00010483	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	4	1	1	UNSAT	2.72579	0.958059	3	7	9.5605e-05	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	4	5	1	UNSAT	1.91813	0.173043	0	4	0	ghc33	8
@@ -59,7 +52,6 @@ countbitsrotate016	UNSAT	dynamic	flip	4	0	1	UNSAT	2.40192	0.00608543	34	38	0.000
 countbitsrotate016	UNSAT	dynamic	flip	4	1	1	UNSAT	2.83276	1.67675	2	6	8.3223e-05	ghc33	8
 countbitsrotate016	UNSAT	dynamic	flip	4	5	1	UNSAT	1.97881	0.174393	0	4	0	ghc33	8
 countbitsrotate016	UNSAT	static	na	4	na	2	UNSAT	2.02081	0.192118	0	4	0	ghc33	8
-countbitsrotate016	UNSAT	portfolio	na	4	na	2	UNSAT	25.0268	0	0	0	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	4	0	2	UNSAT	2.72434	0.00599878	36	40	8.11466e-05	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	4	1	2	UNSAT	2.66078	1.47714	2	6	0.000141007	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	4	5	2	UNSAT	1.96681	0.186285	0	4	0	ghc33	8
@@ -67,7 +59,6 @@ countbitsrotate016	UNSAT	dynamic	flip	4	0	2	UNSAT	2.1571	0.00861946	31	35	9.8320
 countbitsrotate016	UNSAT	dynamic	flip	4	1	2	UNSAT	2.86381	1.77601	2	6	8.61705e-05	ghc33	8
 countbitsrotate016	UNSAT	dynamic	flip	4	5	2	UNSAT	1.97246	0.170773	0	4	0	ghc33	8
 countbitsrotate016	UNSAT	static	na	4	na	3	UNSAT	2.01535	0.205458	0	4	0	ghc33	8
-countbitsrotate016	UNSAT	portfolio	na	4	na	3	UNSAT	24.8258	0	0	0	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	4	0	3	UNSAT	2.4489	0.00706593	30	34	0.000118527	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	4	1	3	UNSAT	2.71393	1.59074	2	6	0.000103514	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	4	5	3	UNSAT	1.93459	0.18945	0	4	0	ghc33	8
@@ -75,7 +66,6 @@ countbitsrotate016	UNSAT	dynamic	flip	4	0	3	UNSAT	2.64146	0.00750815	32	36	0.000
 countbitsrotate016	UNSAT	dynamic	flip	4	1	3	UNSAT	2.85262	1.75999	2	6	4.8944e-05	ghc33	8
 countbitsrotate016	UNSAT	dynamic	flip	4	5	3	UNSAT	1.99365	0.188387	0	4	0	ghc33	8
 countbitsrotate016	UNSAT	static	na	8	na	1	UNSAT	1.07703	0.235313	0	8	0	ghc33	8
-countbitsrotate016	UNSAT	portfolio	na	8	na	1	UNSAT	34.7218	0	0	0	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	8	0	1	UNSAT	1.2394	0.0322716	61	69	0.000139644	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	8	1	1	UNSAT	0.950999	0.244132	0	8	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	8	5	1	UNSAT	0.951749	0.242839	0	8	0	ghc33	8
@@ -83,7 +73,6 @@ countbitsrotate016	UNSAT	dynamic	flip	8	0	1	UNSAT	1.38538	0.0418915	74	82	0.0001
 countbitsrotate016	UNSAT	dynamic	flip	8	1	1	UNSAT	1.56058	1.55308	5	13	0.000168957	ghc33	8
 countbitsrotate016	UNSAT	dynamic	flip	8	5	1	UNSAT	1.07911	0.247079	0	8	0	ghc33	8
 countbitsrotate016	UNSAT	static	na	8	na	2	UNSAT	1.08336	0.259365	0	8	0	ghc33	8
-countbitsrotate016	UNSAT	portfolio	na	8	na	2	UNSAT	34.941	0	0	0	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	8	0	2	UNSAT	1.26814	0.0496617	48	56	0.00012017	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	8	1	2	UNSAT	0.967028	0.314707	0	8	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	8	5	2	UNSAT	0.945903	0.217251	0	8	0	ghc33	8
@@ -91,7 +80,6 @@ countbitsrotate016	UNSAT	dynamic	flip	8	0	2	UNSAT	1.31516	0.0399521	73	81	0.0001
 countbitsrotate016	UNSAT	dynamic	flip	8	1	2	UNSAT	1.52439	1.82668	4	12	0.000177172	ghc33	8
 countbitsrotate016	UNSAT	dynamic	flip	8	5	2	UNSAT	1.08026	0.25525	0	8	0	ghc33	8
 countbitsrotate016	UNSAT	static	na	8	na	3	UNSAT	1.0815	0.25632	0	8	0	ghc33	8
-countbitsrotate016	UNSAT	portfolio	na	8	na	3	UNSAT	34.7202	0	0	0	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	8	0	3	UNSAT	1.31805	0.034151	86	94	0.00010375	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	8	1	3	UNSAT	0.96789	0.35302	0	8	0	ghc33	8
 countbitsrotate016	UNSAT	dynamic	activity	8	5	3	UNSAT	0.953789	0.280299	0	8	0	ghc33	8
@@ -102,7 +90,6 @@ schup-l2s-abp4-1-k31	UNSAT	sequential	na	1	na	1	UNSAT	13.4759	0	0	1	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	sequential	na	1	na	2	UNSAT	13.4545	0	0	1	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	sequential	na	1	na	3	UNSAT	13.4742	0	0	1	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	static	na	1	na	1	UNSAT	13.4592	7.6935e-05	0	1	0	ghc33	8
-schup-l2s-abp4-1-k31	UNSAT	portfolio	na	1	na	1	UNSAT	13.0533	0	0	0	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	1	0	1	UNSAT	13.4198	8.9975e-05	0	1	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	1	1	1	UNSAT	13.4307	8.5195e-05	0	1	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	1	5	1	UNSAT	13.6224	8.561e-05	0	1	0	ghc33	8
@@ -110,7 +97,6 @@ schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	1	0	1	UNSAT	13.6373	8.9091e-05	0	1	0	ghc
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	1	1	1	UNSAT	13.6072	8.735e-05	0	1	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	1	5	1	UNSAT	13.6315	9.2318e-05	0	1	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	static	na	1	na	2	UNSAT	13.4386	8.6322e-05	0	1	0	ghc33	8
-schup-l2s-abp4-1-k31	UNSAT	portfolio	na	1	na	2	UNSAT	13.0549	0	0	0	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	1	0	2	UNSAT	13.4662	5.0154e-05	0	1	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	1	1	2	UNSAT	13.4331	8.8245e-05	0	1	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	1	5	2	UNSAT	13.4337	8.7678e-05	0	1	0	ghc33	8
@@ -118,7 +104,6 @@ schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	1	0	2	UNSAT	13.6209	8.6238e-05	0	1	0	ghc
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	1	1	2	UNSAT	13.4827	8.8079e-05	0	1	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	1	5	2	UNSAT	13.4278	8.9257e-05	0	1	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	static	na	1	na	3	UNSAT	13.6334	8.3842e-05	0	1	0	ghc33	8
-schup-l2s-abp4-1-k31	UNSAT	portfolio	na	1	na	3	UNSAT	13.0502	0	0	0	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	1	0	3	UNSAT	13.4259	9.4036e-05	0	1	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	1	1	3	UNSAT	13.4227	8.8243e-05	0	1	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	1	5	3	UNSAT	13.4673	8.9423e-05	0	1	0	ghc33	8
@@ -126,7 +111,6 @@ schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	1	0	3	UNSAT	13.4381	5.1421e-05	0	1	0	ghc
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	1	1	3	UNSAT	13.4939	8.6103e-05	0	1	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	1	5	3	UNSAT	13.5451	8.8497e-05	0	1	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	static	na	2	na	1	UNSAT	13.4132	13.4127	0	2	0	ghc33	8
-schup-l2s-abp4-1-k31	UNSAT	portfolio	na	2	na	1	UNSAT	17.6104	0	0	0	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	2	0	1	UNSAT	13.9025	0.0197574	42	44	0.000369295	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	2	1	1	UNSAT	13.6871	5.07047	9	11	0.000156415	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	2	5	1	UNSAT	14.5108	14.4976	2	4	0.000511713	ghc33	8
@@ -134,7 +118,6 @@ schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	2	0	1	UNSAT	13.153	0.00539026	25	27	0.00
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	2	1	1	UNSAT	12.7591	1.67224	3	5	0.000208104	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	2	5	1	UNSAT	15.6363	6.93371	2	4	0.000628276	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	static	na	2	na	2	UNSAT	13.4588	13.4583	0	2	0	ghc33	8
-schup-l2s-abp4-1-k31	UNSAT	portfolio	na	2	na	2	UNSAT	17.3935	0	0	0	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	2	0	2	UNSAT	18.4299	2.57794	18	20	0.000623203	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	2	1	2	UNSAT	15.3527	10.1005	11	13	0.0010669	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	2	5	2	UNSAT	12.9937	12.9018	2	4	0.000382109	ghc33	8
@@ -142,7 +125,6 @@ schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	2	0	2	UNSAT	11.1727	0.0465251	462	464	5.
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	2	1	2	UNSAT	13.2777	2.90767	4	6	8.64923e-05	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	2	5	2	UNSAT	15.3797	7.20153	2	4	7.4871e-05	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	static	na	2	na	3	UNSAT	13.4611	13.4607	0	2	0	ghc33	8
-schup-l2s-abp4-1-k31	UNSAT	portfolio	na	2	na	3	UNSAT	17.6202	0	0	0	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	2	0	3	UNSAT	12.9227	0.157186	2574	2576	1.88042e-05	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	2	1	3	UNSAT	9.37145	4.17373	5	7	0.000133898	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	2	5	3	UNSAT	22.954	22.9359	4	6	0.000140553	ghc33	8
@@ -150,7 +132,6 @@ schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	2	0	3	UNSAT	13.3974	0.00893197	114	116	2
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	2	1	3	UNSAT	11.3211	1.30641	2	4	0.000176886	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	2	5	3	UNSAT	16.5058	7.31925	2	4	0.000475883	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	static	na	4	na	1	UNSAT	13.7333	41.1979	0	4	0	ghc33	8
-schup-l2s-abp4-1-k31	UNSAT	portfolio	na	4	na	1	UNSAT	27.0325	0	0	0	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	4	0	1	UNSAT	16.0639	32.1416	50	54	0.000148834	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	4	1	1	UNSAT	10.6739	26.3458	9	13	0.000129534	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	4	5	1	UNSAT	19.6991	57.9519	3	7	4.2439e-05	ghc33	8
@@ -158,7 +139,6 @@ schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	4	0	1	UNSAT	16.016	0.0353731	144	148	0.0
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	4	1	1	UNSAT	15.1636	35.0216	5	9	0.000132948	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	4	5	1	UNSAT	20.9804	54.4532	3	7	2.08537e-05	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	static	na	4	na	2	UNSAT	13.7264	41.1771	0	4	0	ghc33	8
-schup-l2s-abp4-1-k31	UNSAT	portfolio	na	4	na	2	UNSAT	27.2453	0	0	0	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	4	0	2	UNSAT	11.9842	23.9986	174	178	8.74916e-05	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	4	1	2	UNSAT	16.7588	46.3181	15	19	0.000151214	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	4	5	2	UNSAT	14.3818	42.938	2	6	0.000357631	ghc33	8
@@ -166,7 +146,6 @@ schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	4	0	2	UNSAT	17.6972	35.3998	22	26	0.0001
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	4	1	2	UNSAT	16.0042	37.6299	7	11	0.000109905	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	4	5	2	UNSAT	18.3565	46.8768	3	7	0.000100246	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	static	na	4	na	3	UNSAT	13.7382	41.2126	0	4	0	ghc33	8
-schup-l2s-abp4-1-k31	UNSAT	portfolio	na	4	na	3	UNSAT	27.3887	0	0	0	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	4	0	3	UNSAT	11.9872	24.0207	39	43	0.00016776	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	4	1	3	UNSAT	12.2153	31.3104	9	13	9.52951e-05	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	4	5	3	UNSAT	15.1705	45.4993	3	7	7.5938e-05	ghc33	8
@@ -174,7 +153,6 @@ schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	4	0	3	UNSAT	17.6388	35.2809	14	18	0.0001
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	4	1	3	UNSAT	17.0036	40.4659	8	12	0.000119482	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	4	5	3	UNSAT	23.0795	60.3421	3	7	0.000248753	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	static	na	8	na	1	UNSAT	13.4432	94.0945	0	8	0	ghc33	8
-schup-l2s-abp4-1-k31	UNSAT	portfolio	na	8	na	1	UNSAT	40.811	0	0	0	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	8	0	1	UNSAT	13.5528	81.3327	22	30	0.000475328	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	8	1	1	UNSAT	8.57135	53.9989	3	11	0.000420952	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	8	5	1	UNSAT	16.0276	107.526	3	11	8.51123e-05	ghc33	8
@@ -182,7 +160,6 @@ schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	8	0	1	UNSAT	16.2039	97.2709	56	64	0.0001
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	8	1	1	UNSAT	14.5658	91.5846	5	13	0.000153907	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	8	5	1	UNSAT	14.6585	93.6945	2	10	0.000300191	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	static	na	8	na	2	UNSAT	13.4267	93.9809	0	8	0	ghc33	8
-schup-l2s-abp4-1-k31	UNSAT	portfolio	na	8	na	2	UNSAT	40.6742	0	0	0	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	8	0	2	UNSAT	13.1242	78.76	152	160	5.50039e-05	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	8	1	2	UNSAT	16.8282	106.004	8	16	0.000163668	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	8	5	2	UNSAT	16.2058	109.115	2	10	7.6917e-05	ghc33	8
@@ -190,7 +167,6 @@ schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	8	0	2	UNSAT	18.1118	108.734	638	646	3.87
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	8	1	2	UNSAT	14.7177	92.2775	5	13	8.6626e-05	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	flip	8	5	2	UNSAT	18.4787	120.833	3	11	0.000601984	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	static	na	8	na	3	UNSAT	13.4379	94.0591	0	8	0	ghc33	8
-schup-l2s-abp4-1-k31	UNSAT	portfolio	na	8	na	3	UNSAT	40.8263	0	0	0	0	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	8	0	3	UNSAT	11.163	67.1425	39	47	0.000305119	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	8	1	3	UNSAT	13.0895	86.4857	10	18	0.000135299	ghc33	8
 schup-l2s-abp4-1-k31	UNSAT	dynamic	activity	8	5	3	UNSAT	15.815	110.156	3	11	0.000101765	ghc33	8
@@ -395,3 +371,27 @@ UTI-15-5p1	SAT	dynamic	activity	8	5	3	SAT	54.671	332.572	1	9	0.000699254	ghc33	8
 UTI-15-5p1	SAT	dynamic	flip	8	0	3	SAT	27.3181	163.518	2	10	0.000197006	ghc33	8
 UTI-15-5p1	SAT	dynamic	flip	8	1	3	SAT	94.4063	566.987	1	9	0.00021364	ghc33	8
 UTI-15-5p1	SAT	dynamic	flip	8	5	3	SAT	86.3956	522.922	1	9	0.00038375	ghc33	8
+countbitsrotate016	UNSAT	portfolio	na	1	na	1	UNSAT	19.8612	0	0	0	0	ghc33	8
+countbitsrotate016	UNSAT	portfolio	na	1	na	2	UNSAT	19.7694	0	0	0	0	ghc33	8
+countbitsrotate016	UNSAT	portfolio	na	1	na	3	UNSAT	19.9962	0	0	0	0	ghc33	8
+countbitsrotate016	UNSAT	portfolio	na	2	na	1	UNSAT	21.8567	0	0	0	0	ghc33	8
+countbitsrotate016	UNSAT	portfolio	na	2	na	2	UNSAT	21.9528	0	0	0	0	ghc33	8
+countbitsrotate016	UNSAT	portfolio	na	2	na	3	UNSAT	21.9978	0	0	0	0	ghc33	8
+countbitsrotate016	UNSAT	portfolio	na	4	na	1	UNSAT	18.8132	0	0	0	0	ghc33	8
+countbitsrotate016	UNSAT	portfolio	na	4	na	2	UNSAT	18.816	0	0	0	0	ghc33	8
+countbitsrotate016	UNSAT	portfolio	na	4	na	3	UNSAT	18.9456	0	0	0	0	ghc33	8
+countbitsrotate016	UNSAT	portfolio	na	8	na	1	UNSAT	22.4966	0	0	0	0	ghc33	8
+countbitsrotate016	UNSAT	portfolio	na	8	na	2	UNSAT	22.7107	0	0	0	0	ghc33	8
+countbitsrotate016	UNSAT	portfolio	na	8	na	3	UNSAT	22.4979	0	0	0	0	ghc33	8
+schup-l2s-abp4-1-k31	UNSAT	portfolio	na	1	na	1	UNSAT	12.9521	0	0	0	0	ghc33	8
+schup-l2s-abp4-1-k31	UNSAT	portfolio	na	1	na	2	UNSAT	13.08	0	0	0	0	ghc33	8
+schup-l2s-abp4-1-k31	UNSAT	portfolio	na	1	na	3	UNSAT	13.199	0	0	0	0	ghc33	8
+schup-l2s-abp4-1-k31	UNSAT	portfolio	na	2	na	1	UNSAT	14.3524	0	0	0	0	ghc33	8
+schup-l2s-abp4-1-k31	UNSAT	portfolio	na	2	na	2	UNSAT	14.4344	0	0	0	0	ghc33	8
+schup-l2s-abp4-1-k31	UNSAT	portfolio	na	2	na	3	UNSAT	14.6033	0	0	0	0	ghc33	8
+schup-l2s-abp4-1-k31	UNSAT	portfolio	na	4	na	1	UNSAT	18.7903	0	0	0	0	ghc33	8
+schup-l2s-abp4-1-k31	UNSAT	portfolio	na	4	na	2	UNSAT	19.4064	0	0	0	0	ghc33	8
+schup-l2s-abp4-1-k31	UNSAT	portfolio	na	4	na	3	UNSAT	19.5542	0	0	0	0	ghc33	8
+schup-l2s-abp4-1-k31	UNSAT	portfolio	na	8	na	1	UNSAT	26.8904	0	0	0	0	ghc33	8
+schup-l2s-abp4-1-k31	UNSAT	portfolio	na	8	na	2	UNSAT	27.1159	0	0	0	0	ghc33	8
+schup-l2s-abp4-1-k31	UNSAT	portfolio	na	8	na	3	UNSAT	27.6124	0	0	0	0	ghc33	8

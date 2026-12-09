@@ -165,7 +165,7 @@ def finish(fig, name):
     plt.close(fig)
 
 
-def plot_vs_workers(published, trials, instances, name, ylabel, transform, ylim=None, caption=""):
+def plot_vs_workers(published, trials, instances, name, ylabel, transform, ylim=None):
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.5), constrained_layout=True)
     for ax, instance in zip(axes, instances):
         baseline = sequential_wall(published, instance)
@@ -213,8 +213,6 @@ def plot_vs_workers(published, trials, instances, name, ylabel, transform, ylim=
     if not handles:
         handles, labels = axes[1].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.14))
-    if caption:
-        fig.text(0.0, -0.08, caption, fontsize=7.5, color="#333333")
     finish(fig, name)
 
 
@@ -298,15 +296,6 @@ def plot_sharing(path):
         ax.set_ylim(bottom=0)
         ax.grid(axis="y", color="#eeeeee", zorder=0)
     axes[0].set_ylabel("Median wall time (s)")
-    fig.text(
-        0.0,
-        -0.14,
-        "Dynamic mode, 4 workers, activity heuristic, 1 s minimum runtime. "
-        "The bar is the median trial. Whiskers are the fastest and slowest of three trials. "
-        "ghc33, results/learn.tsv.",
-        fontsize=7.5,
-        color="#333333",
-    )
     finish(fig, "sharing")
 
 
@@ -316,36 +305,16 @@ def main():
     published = load_medians(MEDIAN)
     check_medians(trials, published)
 
-    speedup_note = (
-        "Dynamic modes use a 1 s minimum runtime. "
-        "Speedup is the sequential median divided by that configuration's median wall time. "
-        "Whiskers are the fastest and slowest of three trials. ghc33, results/sweep.csv."
-    )
-    speedup_sat_note = (
-        speedup_note
-        + " Portfolio at 1 and 2 workers on UTI-15-5p1 hit the 600 s cap and is omitted."
-    )
-    idle_note = (
-        "Idle fraction is the sum of per-worker idle time divided by workers times wall time. "
-        "The point is the median-wall trial. Whiskers span the three trials. "
-        "Dynamic modes use a 1 s minimum runtime. Portfolio records no idle time. "
-        "ghc33, results/sweep.csv."
-    )
-
     def speedup(wall, _idle, _workers, baseline):
         return baseline / wall
 
     def idle_fraction(_wall, idle, workers, _baseline):
         return idle / (workers * _wall)
 
-    plot_vs_workers(published, trials, UNSAT, "speedup-unsat", "Speedup versus sequential", speedup, caption=speedup_note)
-    plot_vs_workers(published, trials, SAT, "speedup-sat", "Speedup versus sequential", speedup, caption=speedup_sat_note)
-    plot_vs_workers(
-        published, trials, UNSAT, "idle-unsat", "Idle fraction", idle_fraction, ylim=(0, 1), caption=idle_note
-    )
-    plot_vs_workers(
-        published, trials, SAT, "idle-sat", "Idle fraction", idle_fraction, ylim=(0, 1), caption=idle_note
-    )
+    plot_vs_workers(published, trials, UNSAT, "speedup-unsat", "Speedup versus sequential", speedup)
+    plot_vs_workers(published, trials, SAT, "speedup-sat", "Speedup versus sequential", speedup)
+    plot_vs_workers(published, trials, UNSAT, "idle-unsat", "Idle fraction", idle_fraction, ylim=(0, 1))
+    plot_vs_workers(published, trials, SAT, "idle-sat", "Idle fraction", idle_fraction, ylim=(0, 1))
     plot_steals(published, UNSAT, "steals-unsat")
     plot_steals(published, SAT, "steals-sat")
     plot_sharing(LEARN)
