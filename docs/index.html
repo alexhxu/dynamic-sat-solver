@@ -18,30 +18,40 @@
 
     <h2>Summary</h2>
     <p>
-      We will implement the divide-and-conquer parallel SAT architecture described by
-      Le Frioux et al., using MiniSat as the sequential solving engine on shared-memory
-      multicore CPUs (the GHC machines, and PSC if time permits). Our focus is the parallel
-      systems problem of dynamically distributing irregular search subtrees across worker
-      threads. We will compare static partitioning with dynamic work redistribution and
-      evaluate speedup, idle time, scheduling overhead, and wasted speculative work.
+      We built a divide-and-conquer parallel SAT solver, following Le Frioux et al., on
+      top of MiniSat 2.2 for shared-memory multicore CPUs. It compares static partitioning,
+      dynamic partitioning (an idle worker takes half of a busy worker's piece, chosen by
+      activity or flip count), learned-clause sharing, and a portfolio baseline. All
+      measurements ran on ghc33, an 8-core GHC machine.
+    </p>
+    <p>
+      The results depend strongly on the formula. On <code>countbitsrotate016</code>,
+      8 workers were about 15 times faster than one worker with static partitioning and
+      about 17 times faster with dynamic partitioning. On <code>q_query_3_L60_coli</code>,
+      dynamic partitioning gave a 3.06 times speedup at 4 workers. On the other two
+      formulas, nothing beat the sequential solver by more than 1.12 times. Stealing work
+      is cheap (4.8 ms on average in the worst case). Speedup was limited by idle workers
+      when one piece held almost all the work, and by repeated search after a piece was
+      cut. Sharing short learned clauses cut median wall time by 17 to 29 percent. The
+      details are in the <a href="15_418_Final_Report.pdf">final report</a>.
     </p>
 
     <h2>Documents</h2>
     <ul>
       <li><a href="proposal.html">Project Proposal</a> (<a href="15_418_Project_Proposal.pdf">PDF</a>)</li>
       <li><a href="15_418_Milestone.pdf">Milestone Report</a> (PDF)</li>
-      <li>Final Report: coming soon</li>
+      <li><a href="15_418_Final_Report.pdf">Final Report</a> (PDF)</li>
     </ul>
 
     <h2>Schedule</h2>
     <p>
-      Updated December 6. This replaces the weekly plan in the
-      <a href="proposal.html#schedule">proposal</a>. The milestone report is
-      posted. The final report is due Thursday, December 10, and the poster
-      session is Friday, December 11, 5:30&ndash;8:30pm.
+      Updated December 10. This replaces the weekly plan in the
+      <a href="proposal.html#schedule">proposal</a>. The milestone report and
+      the final report are posted. The poster session is Friday, December 11,
+      5:30&ndash;8:30pm.
     </p>
     <p>
-      As of December 6, the ghc33 sweep is in <code>results/sweep.csv</code>,
+      The ghc33 sweep is in <code>results/sweep.csv</code>,
       with medians in <code>results/sweep_median.csv</code>. It covers
       sequential, static, dynamic activity, dynamic flip, and portfolio.
       Learned-clause sharing is a separate comparison in
@@ -168,26 +178,26 @@
       <tr class="done">
         <td class="when">Dec 7&ndash;9</td>
         <td class="who">Alex</td>
-        <td>Portfolio mode, then the ghc33 sweep: sequential, static, dynamic activity, dynamic flip, and portfolio, at 1, 2, 4, and 8 workers, three trials. Dynamic modes use <code>--min-runtime</code> 0, 1, and 5. Sequential stays at one worker. 396 runs are in <code>results/sweep.csv</code>, medians in <code>results/sweep_median.csv</code>. Six <code>UTI-15-5p1</code> portfolio runs at 1 and 2 workers hit the 10-minute cap. Sharing is the separate comparison in <code>results/learn.tsv</code>.</td>
+        <td>Portfolio mode, then the ghc33 sweep: sequential, static, dynamic activity, dynamic flip, and portfolio, at 1, 2, 4, and 8 workers, three trials. Dynamic modes use <code>--min-runtime</code> 0, 1, and 5. Sequential stays at one worker. 396 runs are in <code>results/sweep.csv</code>, medians in <code>results/sweep_median.csv</code>. Six <code>UTI-15-5p1</code> portfolio runs at 1 and 2 workers hit the 10-minute cap. On December 9, portfolio mode was changed to stop at the first worker that proves UNSAT, and the 24 UNSAT portfolio trials were rerun. Sharing is the separate comparison in <code>results/learn.tsv</code>.</td>
+        <td>Done</td>
+      </tr>
+      <tr class="done">
+        <td class="when">Dec 7&ndash;9</td>
+        <td class="who">Alex, Alma</td>
+        <td>Plots: speedup versus workers for each mode, idle fraction versus workers, and steals versus minimum runtime. SAT and UNSAT on separate figures. Draft the results text: where dynamic beats static, what flip-count and sharing change, and which overhead (interrupt latency, repeated propagation, or the master) limits speedup.</td>
         <td>Done</td>
       </tr>
       <tr>
         <td class="when">Dec 7&ndash;9</td>
         <td class="who">Alma</td>
-        <td>Plots: speedup versus workers for each mode, idle fraction versus workers, and steals versus minimum runtime. SAT and UNSAT on separate figures. Draft the results text: where dynamic beats static, what flip-count and sharing change, and which overhead (interrupt latency, repeated propagation, or the master) limits speedup.</td>
-        <td>Planned</td>
+        <td>If there is time: repeat the 8-worker dynamic run at 16 and 32 cores on PSC, and add that curve to the speedup plot. Not done; the report uses GHC only.</td>
+        <td>Dropped</td>
       </tr>
-      <tr>
-        <td class="when">Dec 7&ndash;9</td>
-        <td class="who">Alma</td>
-        <td>The GHC sweep is in <code>results/sweep.csv</code> as of December 4, before the December 8 cutoff. If there is time: repeat the 8-worker dynamic run at 16 and 32 cores on PSC, and add that curve to the speedup plot. Otherwise the report uses GHC only.</td>
-        <td>Planned</td>
-      </tr>
-      <tr>
+      <tr class="done">
         <td class="when">Dec 10&ndash;11</td>
-        <td class="who">Alex</td>
-        <td>Thursday: README and comments match the flags that actually run. Post the final report with Alma. Report due 11:59pm.</td>
-        <td>Planned</td>
+        <td class="who">Alex, Alma</td>
+        <td>Thursday: post the final report. Report due 11:59pm.</td>
+        <td>Done</td>
       </tr>
       <tr>
         <td class="when">Dec 10&ndash;11</td>
@@ -205,14 +215,80 @@
 
     <h2>Results</h2>
     <p>
-      Median wall time on ghc33, three trials. Alma's 4-worker activity
-      comparison is below. The full sweep, including flip-count and portfolio,
-      stays in <code>results/sweep_median.csv</code>.
+      Median wall time on ghc33, three trials. Speedup is relative to our
+      sequential mode. The full analysis is in the
+      <a href="15_418_Final_Report.pdf">final report</a>.
     </p>
+
+    <h3>Best result per formula</h3>
+    <p>
+      From the 396-run sweep. The best dynamic setting is the fastest of 18
+      (two heuristics, three minimum runtimes, three worker counts), picked
+      after the fact. Source: <code>results/sweep_median.csv</code>.
+    </p>
+    <table>
+      <tr>
+        <th>Instance</th>
+        <th class="num">Sequential</th>
+        <th class="num">Static, 8 workers</th>
+        <th>Best dynamic</th>
+        <th>Best portfolio</th>
+      </tr>
+      <tr>
+        <td><code>countbitsrotate016</code> (UNSAT)</td>
+        <td class="num">16.31 s</td>
+        <td class="num">1.08 s (15.09&times;)</td>
+        <td>0.95 s (17.14&times;), activity, 5 s, 8 workers</td>
+        <td>18.82 s (0.87&times;), 4 workers</td>
+      </tr>
+      <tr>
+        <td><code>schup-l2s-abp4-1-k31</code> (UNSAT)</td>
+        <td class="num">13.47 s</td>
+        <td class="num">13.44 s (1.00&times;)</td>
+        <td>11.99 s (1.12&times;), activity, 0 s, 4 workers</td>
+        <td>13.08 s (1.03&times;), 1 worker</td>
+      </tr>
+      <tr>
+        <td><code>q_query_3_L60_coli</code> (SAT)</td>
+        <td class="num">12.32 s</td>
+        <td class="num">12.23 s (1.01&times;)</td>
+        <td>4.03 s (3.06&times;), flip, 1 s, 4 workers</td>
+        <td>19.63 s (0.63&times;), 1 worker</td>
+      </tr>
+      <tr>
+        <td><code>UTI-15-5p1</code> (SAT)</td>
+        <td class="num">26.22 s</td>
+        <td class="num">26.33 s (1.00&times;)</td>
+        <td>29.80 s (0.88&times;), flip, 1 s, 2 workers</td>
+        <td>437.19 s (0.06&times;), 8 workers</td>
+      </tr>
+    </table>
+    <p>
+      Static partitioning works when its first split is balanced, as on
+      <code>countbitsrotate016</code>, where each of 8 workers finished in
+      0.84 to 0.89 seconds. On the other three formulas one cube held almost
+      all the work, so static mode was about 50, 75, and 87.5 percent idle at
+      2, 4, and 8 workers. Dynamic partitioning helped on
+      <code>q_query_3_L60_coli</code>, where one steal moved work to an idle
+      worker cheaply. On <code>UTI-15-5p1</code> it was slower than
+      sequential, because cutting a running cube made workers repeat search:
+      at 4 workers, they spent 103 seconds of CPU time on work one worker
+      finished in 26. The portfolio lost to sequential at every worker count
+      above one.
+    </p>
+
+    <h3>Speedup</h3>
+    <p>
+      Dynamic modes use a 1-second minimum runtime. Whiskers span three
+      trials. Portfolio at 1 and 2 workers on <code>UTI-15-5p1</code> hit
+      the 600-second cap and is omitted.
+    </p>
+    <p><img src="figures/speedup-unsat.png" alt="Speedup versus workers on the two UNSAT formulas" width="100%"></p>
+    <p><img src="figures/speedup-sat.png" alt="Speedup versus workers on the two SAT formulas" width="100%"></p>
 
     <h3>Static versus dynamic</h3>
     <p>
-      Four workers, activity heuristic. Dynamic columns are
+      Alma's controlled comparison: four workers, activity heuristic. Dynamic columns are
       <code>--min-runtime</code> 0 and 1 second. Source:
       <code>results/dynamic.tsv</code>.
     </p>
